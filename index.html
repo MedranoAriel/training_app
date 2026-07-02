@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16302b" />
+    <title>Training Tracker</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Training</p>
+        <h1>Routine Tracker</h1>
+        <p class="hero-copy">
+          Plan de 4 semanas, 3 dias de fuerza, con seguimiento rapido desde el
+          telefono.
+        </p>
+        <div class="hero-meta" id="hero-meta"></div>
+      </header>
+
+      <main class="layout">
+        <section class="panel controls">
+          <div class="control-group">
+            <label>Semana</label>
+            <div id="week-carousel" class="carousel" aria-label="Seleccion de semana"></div>
+          </div>
+          <div class="control-group">
+            <label>Dia</label>
+            <div id="day-carousel" class="carousel" aria-label="Seleccion de dia"></div>
+          </div>
+          <button id="reset-day" class="ghost-button" type="button">
+            Limpiar progreso del dia
+          </button>
+        </section>
+
+        <section class="panel day-summary">
+          <div>
+            <p class="section-label">Sesion</p>
+            <h2 id="day-title"></h2>
+            <p id="day-focus" class="muted"></p>
+            <div class="session-progress">
+              <span class="stat-label">Avance</span>
+              <strong id="session-percent"></strong>
+              <span id="session-reps" class="muted"></span>
+            </div>
+            <label class="session-date-field">
+              <span class="stat-label">Fecha</span>
+              <input id="session-date" type="date" />
+            </label>
+          </div>
+          <div class="summary-stats">
+            <div>
+              <span class="stat-label">Ejercicios</span>
+              <strong id="exercise-count"></strong>
+            </div>
+            <div>
+              <span class="stat-label">Completados</span>
+              <strong id="completed-count"></strong>
+            </div>
+          </div>
+          <div class="sync-panel">
+            <button id="save-sheets" class="primary-button" type="button">
+              Guardar en Sheets
+            </button>
+            <p id="sync-status" class="muted"></p>
+          </div>
+        </section>
+
+        <section id="exercise-list" class="exercise-list"></section>
+      </main>
+    </div>
+
+    <template id="exercise-template">
+      <article class="panel exercise-card">
+        <div class="exercise-top">
+          <div>
+            <p class="exercise-order"></p>
+            <h3 class="exercise-name"></h3>
+            <p class="exercise-group"></p>
+          </div>
+          <div class="exercise-actions">
+            <a class="video-link" target="_blank" rel="noreferrer">Ver video</a>
+            <label class="done-toggle">
+              <input type="checkbox" class="exercise-done" />
+              <span>Hecho</span>
+            </label>
+          </div>
+        </div>
+        <div class="exercise-grid">
+          <div>
+            <span class="stat-label">Objetivo</span>
+            <strong class="exercise-target"></strong>
+          </div>
+        </div>
+        <p class="exercise-note muted"></p>
+        <div class="log-grid">
+          <label class="inline-field">
+            <span>RPE real</span>
+            <input class="field-rpe" type="text" inputmode="decimal" />
+          </label>
+          <div class="set-logger full-width">
+            <span class="set-logger-title"></span>
+            <div class="set-inputs"></div>
+          </div>
+          <label class="full-width">
+            <span>Notas</span>
+            <textarea class="field-note" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
