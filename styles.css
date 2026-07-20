@@ -195,7 +195,8 @@ textarea {
 .day-summary,
 .exercise-top,
 .exercise-grid,
-.summary-stats {
+.summary-stats,
+.day-footer {
   display: flex;
   justify-content: space-between;
   gap: 14px;
@@ -206,7 +207,8 @@ textarea {
 }
 
 .summary-stats div,
-.exercise-grid div {
+.exercise-grid div,
+.day-footer-copy {
   display: grid;
   gap: 4px;
 }
@@ -235,6 +237,10 @@ textarea {
   align-content: start;
   gap: 10px;
   min-width: 180px;
+}
+
+.day-footer {
+  align-items: center;
 }
 
 .primary-button {
@@ -289,6 +295,27 @@ textarea {
   display: grid;
   gap: 10px;
   justify-items: end;
+}
+
+.previous-performance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.history-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(22, 48, 43, 0.1);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.history-card p {
+  margin: 0;
+  line-height: 1.45;
 }
 
 .video-link {
@@ -366,6 +393,21 @@ textarea {
   padding-bottom: 10px;
 }
 
+.exercise-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(22, 48, 43, 0.08);
+}
+
+.done-toggle {
+  padding: 10px 12px;
+  border: 1px solid rgba(22, 48, 43, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
 .full-width {
   grid-column: 1 / -1;
 }
@@ -390,12 +432,26 @@ textarea {
   .day-summary,
   .exercise-top,
   .exercise-grid,
-  .summary-stats {
+  .summary-stats,
+  .day-footer {
     flex-direction: column;
   }
 
   .exercise-actions {
     justify-items: start;
+  }
+
+  .previous-performance {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-footer {
+    justify-content: stretch;
+  }
+
+  .done-toggle {
+    width: 100%;
+    justify-content: center;
   }
 
   .log-grid {

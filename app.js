@@ -1,4 +1,4 @@
-const routine = {
+const rawRoutine = {
   athlete: "Ariel",
   meta: [
     "60-80 mins aproximados",
@@ -7,7 +7,7 @@ const routine = {
   ],
   globalNotes: [
     "Tendinitis manguito rotador",
-    "Esguince meñisco rodilla derecha ya curado",
+    "Esguince menisco rodilla derecha ya curado",
     "Objetivo: evitar lesiones",
     "Objetivo: ayudar a la postura y zona media/hombros",
   ],
@@ -21,17 +21,17 @@ const routine = {
           label: "Dia 1",
           focus: "Torso, hombro y postura",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", baseWeight: "2,5", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", baseWeight: "-", note: "Exala en los extremos, es relajado este." },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", baseWeight: "16", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", baseWeight: "10 por lado", note: "Hace 2 series de entrada en calor mas livianas hasta llegar al peso de trabajo." },
-            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", baseWeight: "32, 36, 41", note: "Subi el peso en cada serie." },
-            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", baseWeight: "41, 45, 50, 54", note: "La primera de trabajo tiene que costar un poco. Agarre prono." },
-            { name: "Remo bajo", group: "Espalda", target: "3x12", baseWeight: "36", note: "Agarre prono = palmas hacia adelante." },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", baseWeight: "10", note: "" },
-            { name: "Tricep polea soga", group: "Triceps", target: "3x8 10 12", baseWeight: "11.3, 13.6, 11.3", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", baseWeight: "-", note: "Brazos firmes; rota principalmente el tronco." },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", baseWeight: "-", note: "Si dice @, son las repeticiones que dejas en el tanque." },
+            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
+            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "Exala en los extremos, es relajado este." },
+            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
+            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", note: "Hace 2 series de entrada en calor mas livianas hasta llegar al peso de trabajo." },
+            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", note: "Subi el peso en cada serie." },
+            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", note: "La primera de trabajo tiene que costar un poco. Agarre prono." },
+            { name: "Remo bajo", group: "Espalda", target: "3x12", note: "Agarre prono = palmas hacia adelante." },
+            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
+            { name: "Tricep polea soga", group: "Triceps", target: "3x8 10 12", note: "" },
+            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "Brazos firmes; rota principalmente el tronco." },
+            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "Si dice @, son las repeticiones que dejas en el tanque." },
           ],
         },
         {
@@ -39,17 +39,17 @@ const routine = {
           label: "Dia 2",
           focus: "Movilidad, piernas y estabilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", baseWeight: "-", note: "Pausa al final. Posicion final como de arriba las manos." },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", baseWeight: "-", note: "Rodilla hacia adelante sin levantar el talon." },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", baseWeight: "-", note: "Rota lo menos posible el tronco." },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", baseWeight: "-", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", baseWeight: "-", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", baseWeight: "-", note: "Animate a sostener un disco con brazos estirados." },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", baseWeight: "-", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", baseWeight: "-", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", baseWeight: "-", note: "Si hay maquina, mejor por practicidad." },
+            { name: "Facepull", group: "Hombros", target: "3x8", note: "Pausa al final. Posicion final como de arriba las manos." },
+            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "Rodilla hacia adelante sin levantar el talon." },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "Rota lo menos posible el tronco." },
+            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
+            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", note: "" },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "Animate a sostener un disco con brazos estirados." },
+            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", note: "" },
+            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", note: "" },
+            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
+            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
+            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "Si hay maquina, mejor por practicidad." },
           ],
         },
         {
@@ -57,18 +57,18 @@ const routine = {
           label: "Dia 3",
           focus: "Espalda, brazos y asistencia",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", baseWeight: "-", note: "Poco movimiento y poco peso." },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", baseWeight: "-", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", baseWeight: "-", note: "Estos dos se pueden supersetear." },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", baseWeight: "-", note: "Baja controlado hasta donde te sientas comodo." },
-            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", baseWeight: "-", note: "Supino = palma mira hacia vos." },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", baseWeight: "-", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", baseWeight: "-", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", baseWeight: "-", note: "Si esta ocupado puede ser parado." },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", baseWeight: "-", note: "Agarre recto." },
+            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
+            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "Poco movimiento y poco peso." },
+            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
+            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "Estos dos se pueden supersetear." },
+            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
+            { name: "Estocada", group: "Isquiotibiales", target: "3x10", note: "" },
+            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", note: "Baja controlado hasta donde te sientas comodo." },
+            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", note: "Supino = palma mira hacia vos." },
+            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
+            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "Si esta ocupado puede ser parado." },
+            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "Agarre recto." },
           ],
         },
       ],
@@ -82,17 +82,17 @@ const routine = {
           label: "Dia 1",
           focus: "Torso, hombro y postura",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", baseWeight: "-", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", baseWeight: "-", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", baseWeight: "-", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", baseWeight: "-", note: "RPE marcado: 9." },
-            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", baseWeight: "-", note: "RPE marcado: 9." },
-            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", baseWeight: "-", note: "RPE marcado: 8-9." },
-            { name: "Remo bajo", group: "Espalda", target: "3x12", baseWeight: "-", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", baseWeight: "-", note: "RPE marcado: 10." },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", baseWeight: "-", note: "RPE marcado: 10." },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", baseWeight: "-", note: "" },
+            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
+            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
+            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
+            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", note: "RPE marcado: 9." },
+            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", note: "RPE marcado: 9." },
+            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", note: "RPE marcado: 8-9." },
+            { name: "Remo bajo", group: "Espalda", target: "3x12", note: "" },
+            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "RPE marcado: 10." },
+            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "RPE marcado: 10." },
+            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
+            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
           ],
         },
         {
@@ -100,17 +100,17 @@ const routine = {
           label: "Dia 2",
           focus: "Movilidad, piernas y estabilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", baseWeight: "-", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", baseWeight: "-", note: "" },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", baseWeight: "-", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", baseWeight: "-", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", baseWeight: "-", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", baseWeight: "-", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", baseWeight: "-", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
+            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
+            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
+            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", note: "" },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "" },
+            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", note: "" },
+            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", note: "" },
+            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
+            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
+            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
           ],
         },
         {
@@ -118,18 +118,18 @@ const routine = {
           label: "Dia 3",
           focus: "Espalda, brazos y asistencia",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", baseWeight: "-", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", baseWeight: "-", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", baseWeight: "-", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", baseWeight: "-", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", baseWeight: "-", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", baseWeight: "-", note: "" },
+            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
+            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
+            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
+            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
+            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
+            { name: "Estocada", group: "Isquiotibiales", target: "3x10", note: "" },
+            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", note: "" },
+            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", note: "" },
+            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
+            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
+            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
           ],
         },
       ],
@@ -143,17 +143,17 @@ const routine = {
           label: "Dia 1",
           focus: "Torso, hombro y postura",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", baseWeight: "-", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", baseWeight: "-", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", baseWeight: "-", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", baseWeight: "-", note: "" },
-            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", baseWeight: "-", note: "" },
-            { name: "Remo bajo", group: "Espalda", target: "3x12", baseWeight: "-", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", baseWeight: "-", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", baseWeight: "-", note: "" },
+            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
+            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
+            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
+            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", note: "" },
+            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", note: "" },
+            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", note: "" },
+            { name: "Remo bajo", group: "Espalda", target: "3x12", note: "" },
+            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
+            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "" },
+            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
+            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
           ],
         },
         {
@@ -161,17 +161,17 @@ const routine = {
           label: "Dia 2",
           focus: "Movilidad, piernas y estabilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", baseWeight: "-", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", baseWeight: "-", note: "" },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", baseWeight: "-", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", baseWeight: "-", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", baseWeight: "-", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", baseWeight: "-", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", baseWeight: "-", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
+            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
+            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
+            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", note: "" },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "" },
+            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", note: "" },
+            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", note: "" },
+            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
+            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
+            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
           ],
         },
         {
@@ -179,18 +179,18 @@ const routine = {
           label: "Dia 3",
           focus: "Espalda, brazos y asistencia",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", baseWeight: "-", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Estocada", group: "Piernas", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", baseWeight: "-", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", baseWeight: "-", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", baseWeight: "-", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", baseWeight: "-", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", baseWeight: "-", note: "" },
+            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
+            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
+            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
+            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
+            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
+            { name: "Estocada", group: "Isquiotibiales", target: "3x10", note: "" },
+            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", note: "" },
+            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", note: "" },
+            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
+            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
+            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
           ],
         },
       ],
@@ -204,17 +204,17 @@ const routine = {
           label: "Dia 1",
           focus: "Torso, hombro y postura",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", baseWeight: "-", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", baseWeight: "-", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", baseWeight: "-", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "4x10 8 8 6", baseWeight: "-", note: "RPE marcado: 9." },
-            { name: "Peck Deck c pausa en el cierre", group: "Pecho", target: "3x12", baseWeight: "-", note: "" },
-            { name: "Dorsalera", group: "Espalda", target: "4x10 8 6 12", baseWeight: "-", note: "RPE marcado: 9." },
-            { name: "Remo bajo", group: "Espalda", target: "3/4x8/10", baseWeight: "-", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", baseWeight: "-", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", baseWeight: "-", note: "" },
+            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
+            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
+            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
+            { name: "Press Inclinado c barra", group: "Pecho", target: "4x10 8 8 6", note: "RPE marcado: 9." },
+            { name: "Peck Deck c pausa en el cierre", group: "Pecho", target: "3x12", note: "" },
+            { name: "Dorsalera", group: "Espalda", target: "4x10 8 6 12", note: "RPE marcado: 9." },
+            { name: "Remo bajo", group: "Espalda", target: "3/4x8/10", note: "" },
+            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
+            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "" },
+            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
+            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
           ],
         },
         {
@@ -222,17 +222,17 @@ const routine = {
           label: "Dia 2",
           focus: "Movilidad, piernas y estabilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", baseWeight: "-", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", baseWeight: "-", note: "" },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", baseWeight: "-", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", baseWeight: "-", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "4x6", baseWeight: "-", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3/4x8/10", baseWeight: "-", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x12", baseWeight: "-", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", baseWeight: "-", note: "" },
+            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
+            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
+            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "4x6", note: "" },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3/4x8/10", note: "" },
+            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x12", note: "" },
+            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x10", note: "" },
+            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
+            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
+            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
           ],
         },
         {
@@ -240,18 +240,18 @@ const routine = {
           label: "Dia 3",
           focus: "Espalda, brazos y asistencia",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", baseWeight: "-", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", baseWeight: "-", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", baseWeight: "-", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10 8 6", baseWeight: "-", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10 8 8", baseWeight: "-", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "4x @1 1 0 1", baseWeight: "-", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", baseWeight: "-", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", baseWeight: "-", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", baseWeight: "-", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", baseWeight: "-", note: "" },
+            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
+            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
+            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
+            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
+            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
+            { name: "Estocada", group: "Isquiotibiales", target: "3x10 8 6", note: "" },
+            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10 8 8", note: "" },
+            { name: "Dominada supino", group: "Espalda", target: "4x @1 1 0 1", note: "" },
+            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
+            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
+            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
           ],
         },
       ],
@@ -259,7 +259,10 @@ const routine = {
   ],
 };
 
-const storageKey = "training-tracker-progress-v1";
+const storageKey = "training-tracker-progress-v2";
+const legacyStorageKey = "training-tracker-progress-v1";
+const repDrivenGroups = new Set(["Core/Abs"]);
+const routine = prepareRoutine(rawRoutine);
 const savedState = loadState();
 
 const weekCarousel = document.querySelector("#week-carousel");
@@ -276,13 +279,14 @@ const syncStatus = document.querySelector("#sync-status");
 const heroMeta = document.querySelector("#hero-meta");
 const exerciseList = document.querySelector("#exercise-list");
 const resetDayButton = document.querySelector("#reset-day");
+const dayFooterSummary = document.querySelector("#day-footer-summary");
 const exerciseTemplate = document.querySelector("#exercise-template");
-const repDrivenGroups = new Set(["Core/Abs"]);
 const sheetsConfig = {
-  webhookUrl: "https://script.google.com/macros/s/AKfycbylA1SCtSyzx1hi5PIDZjr6AFnPQo57HidX0YthffuZ7ONTr4V9Ib5YvgJSf483CWA8TA/exec",
-  secret: "ULTRA_SECRET_TRAINING_SECRET",
+  webhookUrl: "",
+  secret: "",
   spreadsheetId: "112vqsQMTjfqTiTlKkUrLdb2njClewzyhV73mnmIDnGg",
 };
+let syncState = { state: "idle", message: "" };
 
 let selectedWeekId = routine.weeks[0].id;
 let selectedDayId = routine.weeks[0].days[0].id;
@@ -295,6 +299,47 @@ function init() {
   bindSyncActions();
   renderDay();
   registerServiceWorker();
+}
+
+function prepareRoutine(source) {
+  return {
+    ...source,
+    weeks: source.weeks.map((week) => ({
+      ...week,
+      id: week.id,
+      days: week.days.map((day) => ({
+        ...day,
+        id: day.id,
+        exercises: day.exercises.map((exercise) => ({
+          ...exercise,
+          id: slugify(exercise.name),
+          group: normalizeGroup(exercise.group, exercise.name),
+        })),
+      })),
+    })),
+  };
+}
+
+function normalizeGroup(group, exerciseName) {
+  if (exerciseName === "Estocada" && group === "Piernas") {
+    return "Isquiotibiales";
+  }
+  if (group === "Pecho Superior") {
+    return "Pecho";
+  }
+  if (group === "Abs" || group === "Core") {
+    return "Core/Abs";
+  }
+  return group;
+}
+
+function slugify(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function renderHeader() {
@@ -328,6 +373,7 @@ function renderWeekCarousel() {
     button.addEventListener("click", () => {
       selectedWeekId = week.id;
       selectedDayId = getCurrentWeek().days[0].id;
+      syncState = { state: "idle", message: "" };
       renderWeekCarousel();
       renderDayCarousel();
       renderDay();
@@ -347,6 +393,7 @@ function renderDayCarousel() {
     button.classList.toggle("active", day.id === selectedDayId);
     button.addEventListener("click", () => {
       selectedDayId = day.id;
+      syncState = { state: "idle", message: "" };
       renderDayCarousel();
       renderDay();
     });
@@ -356,87 +403,93 @@ function renderDayCarousel() {
 
 function renderDay() {
   const day = getCurrentDay();
-  const dayKey = getDayKey();
-  const progress = savedState[dayKey] || {};
+  const draft = getCurrentDraft();
+  const totals = calculateSessionProgress(day.exercises, draft);
 
   dayTitle.textContent = `${getCurrentWeek().label} · ${day.label}`;
   dayFocus.textContent = day.focus;
   exerciseCount.textContent = String(day.exercises.length);
-  completedCount.textContent = String(
-    day.exercises.filter((exercise) => progress[exercise.name]?.done).length,
-  );
-  renderSessionProgress(day.exercises, progress);
-  sessionDateInput.value = progress.sessionDate || getTodayDate();
-  updateSyncStatus("idle");
+  completedCount.textContent = String(day.exercises.filter((exercise) => getExerciseDraft(exercise, draft).done).length);
+  renderSessionProgress(totals);
+  sessionDateInput.value = draft.sessionDate || getTodayDate();
+  renderDayFooterSummary(totals, day.exercises.length);
+  applySyncStatus();
 
   exerciseList.innerHTML = "";
   day.exercises.forEach((exercise, index) => {
+    const parsedTargets = parseTarget(exercise.target);
+    const exerciseDraft = getExerciseDraft(exercise, draft);
+    const previousWorkout = findLatestHistoryEntry(exercise.id, getWorkoutKey(), "same-workout");
+    const previousOverall = findLatestHistoryEntry(exercise.id, getWorkoutKey(), "overall");
+    const isRepDriven = isRepDrivenExercise(exercise);
     const node = exerciseTemplate.content.firstElementChild.cloneNode(true);
-    const state = progress[exercise.name] || {};
 
     node.querySelector(".exercise-order").textContent = `Ejercicio ${index + 1}`;
     node.querySelector(".exercise-name").textContent = exercise.name;
-    node.querySelector(".exercise-group").textContent = exercise.group || "Grupo principal";
+    node.querySelector(".exercise-group").textContent = exercise.group;
     node.querySelector(".exercise-target").textContent = exercise.target;
     node.querySelector(".exercise-note").textContent = exercise.note || "Sin observacion puntual.";
     node.querySelector(".video-link").href = getExerciseVideoUrl(exercise.name);
+    node.querySelector(".previous-workout").textContent = formatHistoryReference(previousWorkout, isRepDriven);
+    node.querySelector(".previous-overall").textContent = formatHistoryReference(previousOverall, isRepDriven);
 
     const done = node.querySelector(".exercise-done");
-    done.checked = Boolean(state.done);
-    node.classList.toggle("done", done.checked);
-
     const rpeField = node.querySelector(".field-rpe");
     const noteField = node.querySelector(".field-note");
     const setLoggerTitle = node.querySelector(".set-logger-title");
     const setInputs = node.querySelector(".set-inputs");
-    rpeField.value = state.rpe || "";
-    noteField.value = state.note || "";
 
-    const setCount = getSetCount(exercise.target);
-    const isRepDriven = repDrivenGroups.has(exercise.group);
-    const targetRepsBySet = getTargetRepsBySet(exercise.target, setCount);
-    const priorSetValues = Array.isArray(state.sets) ? state.sets : [];
+    done.checked = exerciseDraft.done;
+    node.classList.toggle("done", done.checked);
+    rpeField.value = exerciseDraft.rpe;
+    noteField.value = exerciseDraft.note;
     setLoggerTitle.textContent = "Serie";
 
     setInputs.innerHTML = "";
-    for (let setIndex = 0; setIndex < setCount; setIndex += 1) {
+    parsedTargets.forEach((target, setIndex) => {
       const wrapper = document.createElement("label");
-      const label = document.createElement("span");
-      const repTag = document.createElement("span");
+      const setNumber = document.createElement("span");
+      const targetTag = document.createElement("span");
       const input = document.createElement("input");
-      label.textContent = `#${setIndex + 1}`;
-      repTag.className = "set-rep";
-      repTag.textContent = targetRepsBySet[setIndex] || "-";
+      const setState = exerciseDraft.sets[setIndex];
+
+      setNumber.textContent = `#${setIndex + 1}`;
+      targetTag.className = "set-rep";
+      targetTag.textContent = target.display;
       input.type = "text";
       input.inputMode = "decimal";
-      input.value = priorSetValues[setIndex] || "";
       input.placeholder = isRepDriven ? "Reps" : "Peso";
+      input.value = isRepDriven ? setState.actualReps : setState.actualWeight;
       input.addEventListener("input", () => {
-        const nextSets = getNormalizedSetValues(exercise.name, setCount);
-        nextSets[setIndex] = input.value;
-        updateExerciseState(exercise.name, {
-          ...getExerciseState(exercise.name),
-          sets: nextSets,
+        updateExerciseDraft(exercise, (current) => {
+          const nextSets = current.sets.map((entry) => ({ ...entry }));
+          if (isRepDriven) {
+            nextSets[setIndex].actualReps = input.value;
+          } else {
+            nextSets[setIndex].actualWeight = input.value;
+          }
+          return { ...current, sets: nextSets };
         });
+        renderDay();
       });
-      wrapper.appendChild(label);
-      wrapper.appendChild(repTag);
+
+      wrapper.appendChild(setNumber);
+      wrapper.appendChild(targetTag);
       wrapper.appendChild(input);
       setInputs.appendChild(wrapper);
-    }
+    });
 
     done.addEventListener("change", () => {
-      updateExerciseState(exercise.name, { ...getExerciseState(exercise.name), done: done.checked });
-      node.classList.toggle("done", done.checked);
+      updateExerciseDraft(exercise, (current) => ({ ...current, done: done.checked }));
       renderDay();
     });
 
     rpeField.addEventListener("input", () => {
-      updateExerciseState(exercise.name, { ...getExerciseState(exercise.name), rpe: rpeField.value });
+      updateExerciseDraft(exercise, (current) => ({ ...current, rpe: rpeField.value }));
     });
 
     noteField.addEventListener("input", () => {
-      updateExerciseState(exercise.name, { ...getExerciseState(exercise.name), note: noteField.value });
+      updateExerciseDraft(exercise, (current) => ({ ...current, note: noteField.value }));
     });
 
     exerciseList.appendChild(node);
@@ -444,7 +497,17 @@ function renderDay() {
 
   sessionDateInput.oninput = () => {
     updateSessionDate(sessionDateInput.value || getTodayDate());
+    renderDay();
   };
+}
+
+function renderSessionProgress(totals) {
+  sessionPercent.textContent = `${totals.percentage}%`;
+  sessionReps.textContent = `${totals.completedSets}/${totals.totalSets} series cargadas`;
+}
+
+function renderDayFooterSummary(totals, exerciseTotal) {
+  dayFooterSummary.textContent = `${totals.completedSets}/${totals.totalSets} series con dato · ${totals.doneExercises}/${exerciseTotal} ejercicios marcados`;
 }
 
 function getCurrentWeek() {
@@ -455,33 +518,64 @@ function getCurrentDay() {
   return getCurrentWeek().days.find((day) => day.id === selectedDayId);
 }
 
-function getDayKey() {
+function getWorkoutKey() {
   return `${selectedWeekId}:${selectedDayId}`;
 }
 
-function getExerciseState(exerciseName) {
-  const dayKey = getDayKey();
-  if (!savedState[dayKey]) {
-    savedState[dayKey] = {};
+function getCurrentDraft() {
+  const workoutKey = getWorkoutKey();
+  if (!savedState.draftsByWorkoutKey[workoutKey]) {
+    savedState.draftsByWorkoutKey[workoutKey] = {
+      sessionDate: getTodayDate(),
+      exercises: {},
+    };
+    persistState();
   }
-  return savedState[dayKey][exerciseName] || {};
+  return savedState.draftsByWorkoutKey[workoutKey];
 }
 
-function updateExerciseState(exerciseName, nextState) {
-  const dayKey = getDayKey();
-  if (!savedState[dayKey]) {
-    savedState[dayKey] = {};
-  }
-  savedState[dayKey][exerciseName] = nextState;
+function getExerciseDraft(exercise, draft = getCurrentDraft()) {
+  const stored = draft.exercises[exercise.id] || {};
+  const parsedTargets = parseTarget(exercise.target);
+  return normalizeExerciseDraft(stored, parsedTargets);
+}
+
+function normalizeExerciseDraft(stored, parsedTargets) {
+  return {
+    done: Boolean(stored.done),
+    rpe: stored.rpe || "",
+    note: stored.note || "",
+    sets: buildSetStateFromTargets(parsedTargets, Array.isArray(stored.sets) ? stored.sets : []),
+  };
+}
+
+function buildSetStateFromTargets(parsedTargets, storedSets) {
+  return parsedTargets.map((target, index) => {
+    const current = storedSets[index] || {};
+    return {
+      setIndex: index,
+      targetKind: target.kind,
+      targetDisplay: target.display,
+      targetNumeric: target.numeric,
+      actualReps: current.actualReps || "",
+      actualWeight: current.actualWeight || "",
+    };
+  });
+}
+
+function updateExerciseDraft(exercise, updater) {
+  const draft = getCurrentDraft();
+  const current = getExerciseDraft(exercise, draft);
+  const next = updater(current);
+  draft.exercises[exercise.id] = normalizeExerciseDraft(next, parseTarget(exercise.target));
+  syncState = { state: "idle", message: "" };
   persistState();
 }
 
 function updateSessionDate(nextDate) {
-  const dayKey = getDayKey();
-  if (!savedState[dayKey]) {
-    savedState[dayKey] = {};
-  }
-  savedState[dayKey].sessionDate = nextDate;
+  const draft = getCurrentDraft();
+  draft.sessionDate = nextDate;
+  syncState = { state: "idle", message: "" };
   persistState();
 }
 
@@ -491,17 +585,18 @@ async function saveSessionToSheets() {
     return;
   }
 
-  const payload = buildSessionPayload();
+  if (window.location.protocol === "file:") {
+    updateSyncStatus("error", "Abre la app desde una URL web para guardar en Sheets.");
+    return;
+  }
+
+  const snapshot = buildSessionSnapshot();
+  const payload = buildSheetPayload(snapshot);
+
   saveSheetsButton.disabled = true;
   updateSyncStatus("saving");
 
   try {
-    if (window.location.protocol === "file:") {
-      await postSessionPayloadNoCors(payload);
-      updateSyncStatus("success", "Guardado enviado. Verifica la fila en Sheets.");
-      return;
-    }
-
     const response = await fetch(sheetsConfig.webhookUrl, {
       method: "POST",
       headers: {
@@ -521,200 +616,307 @@ async function saveSessionToSheets() {
       throw new Error(responseBody.error || `HTTP ${response.status}`);
     }
 
-    updateSyncStatus("success", "Guardado en Sheets.");
+    savedState.sessionHistory.push(snapshot);
+    persistState();
+    updateSyncStatus("success", `Guardado en Sheets (${responseBody.rowsAppended || snapshot.exercises.length} filas).`);
+    renderDay();
   } catch (error) {
-    try {
-      await postSessionPayloadNoCors(payload);
-      updateSyncStatus("success", "Guardado enviado. Verifica la fila en Sheets.");
-    } catch (fallbackError) {
-      updateSyncStatus("error", `Error al guardar: ${error.message}`);
-    }
+    updateSyncStatus("error", `Error al guardar: ${error.message}`);
   } finally {
     saveSheetsButton.disabled = false;
   }
 }
 
-async function postSessionPayloadNoCors(payload) {
-  await fetch(sheetsConfig.webhookUrl, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8",
-    },
-    body: JSON.stringify(payload),
-  });
-}
-
-function buildSessionPayload() {
+function buildSessionSnapshot() {
   const week = getCurrentWeek();
   const day = getCurrentDay();
-  const progress = savedState[getDayKey()] || {};
-  const completion = calculateSessionProgress(day.exercises, progress);
+  const workoutKey = getWorkoutKey();
+  const draft = getCurrentDraft();
+  const progress = calculateSessionProgress(day.exercises, draft);
+  const sessionDate = draft.sessionDate || getTodayDate();
+  const savedAt = new Date().toISOString();
 
   return {
-    spreadsheetId: sheetsConfig.spreadsheetId,
-    week: week.label,
-    day: day.label,
+    sessionId: createSessionId(),
+    workoutKey,
+    sessionDate,
+    savedAt,
+    weekId: week.id,
+    weekLabel: week.label,
+    dayId: day.id,
+    dayLabel: day.label,
     sessionFocus: day.focus,
-    completionPercent: completion.percentage,
-    savedAt: new Date().toISOString(),
-    secret: sheetsConfig.secret,
+    completionPercent: progress.percentage,
     exercises: day.exercises.map((exercise) => {
-      const setCount = getSetCount(exercise.target);
-      const exerciseState = progress[exercise.name] || {};
-
+      const state = getExerciseDraft(exercise, draft);
+      const entryMode = isRepDrivenExercise(exercise) ? "reps" : "weight";
       return {
+        exerciseId: exercise.id,
         exerciseName: exercise.name,
         category: exercise.group,
         target: exercise.target,
-        done: Boolean(exerciseState.done),
-        rpe: exerciseState.rpe || "",
-        setTargets: getTargetRepsBySet(exercise.target, setCount),
-        setEntries: getNormalizedSetValues(exercise.name, setCount),
-        entryMode: repDrivenGroups.has(exercise.group) ? "reps" : "weight",
-        notes: exerciseState.note || "",
+        done: state.done,
+        rpe: state.rpe,
+        notes: state.note,
+        entryMode,
+        sets: state.sets.map((set) => ({ ...set })),
       };
     }),
   };
 }
 
+function buildSheetPayload(snapshot) {
+  return {
+    spreadsheetId: sheetsConfig.spreadsheetId,
+    secret: sheetsConfig.secret,
+    sessionId: snapshot.sessionId,
+    sessionDate: snapshot.sessionDate,
+    savedAt: snapshot.savedAt,
+    weekId: snapshot.weekId,
+    week: snapshot.weekLabel,
+    dayId: snapshot.dayId,
+    day: snapshot.dayLabel,
+    sessionFocus: snapshot.sessionFocus,
+    completionPercent: snapshot.completionPercent,
+    exercises: snapshot.exercises.map((exercise) => ({
+      exerciseId: exercise.exerciseId,
+      exerciseName: exercise.exerciseName,
+      category: exercise.category,
+      target: exercise.target,
+      done: exercise.done,
+      rpe: exercise.rpe,
+      setTargets: exercise.sets.map((set) => set.targetDisplay),
+      setEntries: exercise.sets.map((set) => (
+        exercise.entryMode === "reps" ? set.actualReps : set.actualWeight
+      )),
+      entryMode: exercise.entryMode,
+      notes: exercise.notes,
+    })),
+  };
+}
+
 function updateSyncStatus(state, message = "") {
+  syncState = { state, message };
+  applySyncStatus();
+}
+
+function applySyncStatus() {
   const statusByState = {
     idle: "Listo para guardar.",
     saving: "Guardando en Sheets...",
-    success: message || "Guardado en Sheets.",
-    error: message || "No se pudo guardar.",
+    success: syncState.message || "Guardado en Sheets.",
+    error: syncState.message || "No se pudo guardar.",
   };
 
-  syncStatus.textContent = statusByState[state] || message;
+  syncStatus.textContent = statusByState[syncState.state] || syncState.message;
 }
 
-function getSetCount(target) {
-  const matches = Array.from(target.matchAll(/(\d+)(?:\/(\d+))?x/gi));
-  if (matches.length === 0) {
-    return 1;
-  }
-  return matches.reduce((total, match, index) => {
-    const segmentCount = Number(match[2] || match[1] || 1);
-    const nextMatchIndex = matches[index + 1]?.index ?? target.length;
-    const segmentTail = target.slice((match.index || 0) + match[0].length, nextMatchIndex).trim();
-    const tailTokens = segmentTail ? segmentTail.split(/\s+/).filter(Boolean) : [];
-    if (matches.length === 1 && tailTokens.length > segmentCount) {
-      return Math.max(total, tailTokens.length);
+function parseTarget(target) {
+  const normalized = String(target).replace(/\s+/g, " ").trim();
+  const tokens = normalized.split(" ").filter(Boolean);
+  const parsedTargets = [];
+  let tokenIndex = 0;
+
+  while (tokenIndex < tokens.length) {
+    const segment = parseSegmentToken(tokens[tokenIndex]);
+    if (!segment) {
+      tokenIndex += 1;
+      continue;
     }
-    return total + segmentCount;
-  }, 0);
+
+    const lookahead = [];
+    let nextIndex = tokenIndex + 1;
+    while (nextIndex < tokens.length && !parseSegmentToken(tokens[nextIndex])) {
+      lookahead.push(tokens[nextIndex]);
+      nextIndex += 1;
+    }
+
+    const expandedValues = expandSegmentValues(segment, lookahead);
+    parsedTargets.push(...expandedValues);
+    tokenIndex = nextIndex;
+  }
+
+  if (parsedTargets.length === 0) {
+    return [createTargetEntry(normalized)];
+  }
+
+  return parsedTargets;
 }
 
-function getNormalizedSetValues(exerciseName, setCount) {
-  const currentState = getExerciseState(exerciseName);
-  const nextSets = Array.isArray(currentState.sets)
-    ? [...currentState.sets]
-    : [];
-  while (nextSets.length < setCount) {
-    nextSets.push("");
+function parseSegmentToken(token) {
+  const match = String(token).match(/^(\d+)(?:\/(\d+))?x(.+)?$/i);
+  if (!match) {
+    return null;
   }
-  return nextSets.slice(0, setCount);
+
+  return {
+    minCount: Number(match[1]),
+    maxCount: Number(match[2] || match[1]),
+    inlineValue: match[3] ? match[3].trim() : "",
+  };
 }
 
-function getTargetRepsBySet(target, setCount) {
-  const compactTarget = target.replace(/\s+/g, " ").trim();
-  const tokens = compactTarget.split(" ").filter(Boolean);
-  const expanded = [];
+function expandSegmentValues(segment, rawValues) {
+  const setCount = segment.maxCount;
+  let values = [];
 
-  for (let index = 0; index < tokens.length; index += 1) {
-    const token = tokens[index];
-    const match = token.match(/^(\d+)(?:\/(\d+))?x(@?\S+)?$/i);
-
-    if (!match) {
-      expanded.push(token);
-      continue;
-    }
-
-    const count = Number(match[2] || match[1]);
-    const inlineRep = match[3];
-
-    if (inlineRep) {
-      expanded.push(...Array.from({ length: count }, () => inlineRep));
-      continue;
-    }
-
-    const remainingTokens = tokens.length - (index + 1);
-    if (remainingTokens >= count) {
-      expanded.push(...tokens.slice(index + 1, index + 1 + count));
-      index += count;
-      continue;
-    }
-
-    if (index + 1 < tokens.length) {
-      expanded.push(...Array.from({ length: count }, () => tokens[index + 1]));
-      index += 1;
-      continue;
-    }
+  if (segment.inlineValue) {
+    values = normalizeTargetSequence([segment.inlineValue, ...rawValues], setCount);
+  } else {
+    values = normalizeTargetSequence(rawValues, setCount);
   }
 
-  if (expanded.length >= setCount) {
-    return expanded.slice(0, setCount);
+  if (values.length === 0) {
+    values = ["-"];
   }
 
-  while (expanded.length < setCount) {
-    expanded.push("-");
+  if (values.length === 1) {
+    return Array.from({ length: setCount }, () => createTargetEntry(values[0]));
   }
 
-  return expanded;
+  if (values.length >= setCount) {
+    return values.slice(0, setCount).map((value) => createTargetEntry(value));
+  }
+
+  const padded = [...values];
+  while (padded.length < setCount) {
+    padded.push(values[values.length - 1]);
+  }
+  return padded.map((value) => createTargetEntry(value));
+}
+
+function normalizeTargetSequence(values, setCount) {
+  if (!values.length) {
+    return [];
+  }
+
+  if (values[0] === "@") {
+    return values
+      .slice(1, setCount + 1)
+      .map((value) => normalizeRirValue(value))
+      .filter(Boolean);
+  }
+
+  if (values[0].startsWith("@")) {
+    return values
+      .slice(0, setCount)
+      .map((value) => normalizeRirValue(value))
+      .filter(Boolean);
+  }
+
+  return values.slice(0, setCount);
+}
+
+function normalizeRirValue(value) {
+  if (!value) {
+    return "";
+  }
+  return String(value).startsWith("@") ? String(value) : `@${value}`;
+}
+
+function createTargetEntry(value) {
+  const display = String(value).trim() || "-";
+  if (/^@\d+(?:[.,]\d+)?$/i.test(display)) {
+    return {
+      display,
+      kind: "rir",
+      numeric: Number(display.slice(1).replace(",", ".")),
+    };
+  }
+
+  if (/^\d+(?:[.,]\d+)?$/i.test(display)) {
+    return {
+      display,
+      kind: "reps",
+      numeric: Number(display.replace(",", ".")),
+    };
+  }
+
+  return {
+    display,
+    kind: "mixed_text",
+    numeric: null,
+  };
+}
+
+function calculateSessionProgress(exercises, draft) {
+  const totals = exercises.reduce(
+    (summary, exercise) => {
+      const state = getExerciseDraft(exercise, draft);
+      const isRepDriven = isRepDrivenExercise(exercise);
+
+      summary.doneExercises += state.done ? 1 : 0;
+      summary.totalSets += state.sets.length;
+      summary.completedSets += state.sets.filter((set) => isSetComplete(set, isRepDriven)).length;
+      return summary;
+    },
+    { totalSets: 0, completedSets: 0, doneExercises: 0 },
+  );
+
+  return {
+    ...totals,
+    percentage: totals.totalSets > 0 ? Math.round((totals.completedSets / totals.totalSets) * 100) : 0,
+  };
+}
+
+function isSetComplete(set, isRepDriven) {
+  const value = isRepDriven ? set.actualReps : set.actualWeight;
+  return String(value || "").trim() !== "";
+}
+
+function isRepDrivenExercise(exercise) {
+  return repDrivenGroups.has(exercise.group);
 }
 
 function resetCurrentDayProgress() {
-  delete savedState[getDayKey()];
+  delete savedState.draftsByWorkoutKey[getWorkoutKey()];
+  syncState = { state: "idle", message: "" };
   persistState();
   renderDay();
 }
 
-function renderSessionProgress(exercises, progress) {
-  const totals = calculateSessionProgress(exercises, progress);
-  sessionPercent.textContent = `${totals.percentage}%`;
-  sessionReps.textContent = `${totals.done}/${totals.total || 0} reps`;
-}
+function findLatestHistoryEntry(exerciseId, workoutKey, mode) {
+  for (let index = savedState.sessionHistory.length - 1; index >= 0; index -= 1) {
+    const session = savedState.sessionHistory[index];
+    if (mode === "same-workout" && session.workoutKey !== workoutKey) {
+      continue;
+    }
 
-function calculateSessionProgress(exercises, progress) {
-  const totals = exercises.reduce(
-    (summary, exercise) => {
-      const setCount = getSetCount(exercise.target);
-      const targetRepsBySet = getTargetRepsBySet(exercise.target, setCount);
-      const isRepDriven = repDrivenGroups.has(exercise.group);
-      const state = progress[exercise.name] || {};
-      const setValues = Array.isArray(state.sets) ? state.sets : [];
-
-      targetRepsBySet.forEach((targetRep, index) => {
-        const targetValue = getNumericRepValue(targetRep);
-        summary.total += targetValue;
-
-        if (isRepDriven) {
-          summary.done += getNumericRepValue(setValues[index] || "0");
-        } else if ((setValues[index] || "").trim() !== "") {
-          summary.done += targetValue;
-        }
-      });
-
-      return summary;
-    },
-    { done: 0, total: 0 },
-  );
-
-  const safeDone = Math.min(totals.done, totals.total || totals.done);
-  return {
-    done: safeDone,
-    total: totals.total || 0,
-    percentage: totals.total > 0 ? Math.round((safeDone / totals.total) * 100) : 0,
-  };
-}
-
-function getNumericRepValue(value) {
-  const match = String(value).match(/\d+(?:[.,]\d+)?/);
-  if (!match) {
-    return 0;
+    const match = session.exercises.find((exercise) => exercise.exerciseId === exerciseId);
+    if (match) {
+      return {
+        sessionDate: session.sessionDate,
+        savedAt: session.savedAt,
+        entryMode: match.entryMode,
+        rpe: match.rpe,
+        sets: match.sets,
+      };
+    }
   }
-  return Number(match[0].replace(",", "."));
+  return null;
+}
+
+function formatHistoryReference(reference, isRepDriven) {
+  if (!reference) {
+    return "Sin registro.";
+  }
+
+  const setSummary = reference.sets
+    .map((set) => {
+      const value = isRepDriven ? set.actualReps : set.actualWeight;
+      return `#${set.setIndex + 1} ${set.targetDisplay} -> ${value || "-"}`;
+    })
+    .join(" | ");
+
+  const rpeSuffix = reference.rpe ? ` | RPE ${reference.rpe}` : "";
+  return `${reference.sessionDate}: ${setSummary}${rpeSuffix}`;
+}
+
+function createSessionId() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+  return `session-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
 }
 
 function getExerciseVideoUrl(exerciseName) {
@@ -766,10 +968,80 @@ function getTodayDate() {
 
 function loadState() {
   try {
-    return JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const parsed = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (parsed && parsed.draftsByWorkoutKey && Array.isArray(parsed.sessionHistory)) {
+      return parsed;
+    }
   } catch {
-    return {};
+    // Ignore and try legacy state.
   }
+
+  try {
+    const legacy = JSON.parse(localStorage.getItem(legacyStorageKey) || "null");
+    if (legacy && typeof legacy === "object") {
+      return migrateLegacyState(legacy);
+    }
+  } catch {
+    // Ignore and start clean.
+  }
+
+  return {
+    draftsByWorkoutKey: {},
+    sessionHistory: [],
+  };
+}
+
+function migrateLegacyState(legacy) {
+  const nextState = {
+    draftsByWorkoutKey: {},
+    sessionHistory: [],
+  };
+
+  routine.weeks.forEach((week) => {
+    week.days.forEach((day) => {
+      const workoutKey = `${week.id}:${day.id}`;
+      const legacyDayState = legacy[workoutKey];
+      if (!legacyDayState || typeof legacyDayState !== "object") {
+        return;
+      }
+
+      const exercises = {};
+      day.exercises.forEach((exercise) => {
+        const legacyExercise = legacyDayState[exercise.name];
+        if (!legacyExercise) {
+          return;
+        }
+
+        const parsedTargets = parseTarget(exercise.target);
+        const legacySets = Array.isArray(legacyExercise.sets) ? legacyExercise.sets : [];
+        const normalizedSets = parsedTargets.map((target, index) => {
+          const value = legacySets[index] || "";
+          return {
+            setIndex: index,
+            targetKind: target.kind,
+            targetDisplay: target.display,
+            targetNumeric: target.numeric,
+            actualReps: isRepDrivenExercise(exercise) ? value : "",
+            actualWeight: isRepDrivenExercise(exercise) ? "" : value,
+          };
+        });
+
+        exercises[exercise.id] = {
+          done: Boolean(legacyExercise.done),
+          rpe: legacyExercise.rpe || "",
+          note: legacyExercise.note || "",
+          sets: normalizedSets,
+        };
+      });
+
+      nextState.draftsByWorkoutKey[workoutKey] = {
+        sessionDate: legacyDayState.sessionDate || getTodayDate(),
+        exercises,
+      };
+    });
+  });
+
+  return nextState;
 }
 
 function persistState() {
