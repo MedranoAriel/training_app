@@ -282,9 +282,7 @@ const resetDayButton = document.querySelector("#reset-day");
 const dayFooterSummary = document.querySelector("#day-footer-summary");
 const exerciseTemplate = document.querySelector("#exercise-template");
 const sheetsConfig = {
-  webhookUrl: "",
-  secret: "",
-  spreadsheetId: "112vqsQMTjfqTiTlKkUrLdb2njClewzyhV73mnmIDnGg",
+  saveEndpoint: "/.netlify/functions/save-workout",
 };
 let syncState = { state: "idle", message: "" };
 
@@ -580,13 +578,13 @@ function updateSessionDate(nextDate) {
 }
 
 async function saveSessionToSheets() {
-  if (!sheetsConfig.webhookUrl || !sheetsConfig.secret) {
-    updateSyncStatus("error", "Configura webhookUrl y secret en app.js.");
+  if (!sheetsConfig.saveEndpoint) {
+    updateSyncStatus("error", "Configura saveEndpoint en app.js.");
     return;
   }
 
   if (window.location.protocol === "file:") {
-    updateSyncStatus("error", "Abre la app desde una URL web para guardar en Sheets.");
+    updateSyncStatus("error", "Abre la app desde Netlify para guardar en Sheets.");
     return;
   }
 
@@ -597,7 +595,7 @@ async function saveSessionToSheets() {
   updateSyncStatus("saving");
 
   try {
-    const response = await fetch(sheetsConfig.webhookUrl, {
+    const response = await fetch(sheetsConfig.saveEndpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -667,8 +665,6 @@ function buildSessionSnapshot() {
 
 function buildSheetPayload(snapshot) {
   return {
-    spreadsheetId: sheetsConfig.spreadsheetId,
-    secret: sheetsConfig.secret,
     sessionId: snapshot.sessionId,
     sessionDate: snapshot.sessionDate,
     savedAt: snapshot.savedAt,
