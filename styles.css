@@ -114,6 +114,26 @@ body::before {
   align-items: end;
 }
 
+.routine-manager {
+  display: grid;
+  gap: 14px;
+}
+
+.routine-current,
+.routine-import {
+  display: grid;
+  gap: 10px;
+}
+
+.routine-current h2 {
+  margin: 0;
+}
+
+.routine-import {
+  grid-template-columns: minmax(0, 1fr) 180px auto;
+  align-items: end;
+}
+
 .control-group,
 .log-grid label {
   display: grid;
@@ -413,6 +433,11 @@ textarea {
 }
 
 @media (min-width: 720px) {
+  .routine-manager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+  }
+
   .controls {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -427,6 +452,10 @@ textarea {
   .hero,
   .panel {
     border-radius: 20px;
+  }
+
+  .routine-import {
+    grid-template-columns: 1fr;
   }
 
   .day-summary,

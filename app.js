@@ -259,10 +259,20 @@ const rawRoutine = {
   ],
 };
 
-const storageKey = "training-tracker-progress-v2";
-const legacyStorageKey = "training-tracker-progress-v1";
+const storageKey = "training-tracker-progress-v3";
+const legacyStorageKey = "training-tracker-progress-v2";
+const olderLegacyStorageKey = "training-tracker-progress-v1";
 const repDrivenGroups = new Set(["Core/Abs"]);
-const routine = prepareRoutine(rawRoutine);
+const defaultRoutineId = "routine-default";
+const embeddedRoutineName = "Rutina base";
+const knownExerciseGroups = buildKnownExerciseGroups(rawRoutine);
+const defaultRoutineRecord = createRoutineRecord(rawRoutine, {
+  routineId: defaultRoutineId,
+  routineName: embeddedRoutineName,
+  importedAt: "",
+  sourceSpreadsheetId: "",
+  sourceSheetName: "",
+});
 const savedState = loadState();
 
 const weekCarousel = document.querySelector("#week-carousel");
@@ -281,41 +291,90 @@ const exerciseList = document.querySelector("#exercise-list");
 const resetDayButton = document.querySelector("#reset-day");
 const dayFooterSummary = document.querySelector("#day-footer-summary");
 const exerciseTemplate = document.querySelector("#exercise-template");
+const routineNameNode = document.querySelector("#routine-name");
+const routineMetaNode = document.querySelector("#routine-meta");
+const routineSourceInput = document.querySelector("#routine-source");
+const routineSheetNameInput = document.querySelector("#routine-sheet-name");
+const routineImportButton = document.querySelector("#import-routine");
+const routineImportStatus = document.querySelector("#routine-import-status");
 const sheetsConfig = {
   saveEndpoint: "/.netlify/functions/save-workout",
+  importEndpoint: "/.netlify/functions/import-routine",
 };
-let syncState = { state: "idle", message: "" };
 
-let selectedWeekId = routine.weeks[0].id;
-let selectedDayId = routine.weeks[0].days[0].id;
+let syncState = { state: "idle", message: "" };
+let importState = { state: "idle", message: "" };
+let selectedWeekId = "";
+let selectedDayId = "";
 
 init();
 
 function init() {
+  ensureActiveRoutineSelection();
   renderHeader();
+  renderRoutineManager();
   renderSelectors();
-  bindSyncActions();
+  bindActions();
   renderDay();
   registerServiceWorker();
 }
 
+function buildKnownExerciseGroups(source) {
+  return source.weeks.reduce((map, week) => {
+    week.days.forEach((day) => {
+      day.exercises.forEach((exercise) => {
+        map[normalizeExerciseKey(exercise.name)] = exercise.group;
+      });
+    });
+    return map;
+  }, {});
+}
+
+function createRoutineRecord(source, metadata = {}) {
+  const prepared = prepareRoutine(source);
+  return {
+    routineId: metadata.routineId || createRoutineId(),
+    routineName: metadata.routineName || source.routineName || prepared.athlete || "Rutina importada",
+    importedAt: metadata.importedAt || new Date().toISOString(),
+    sourceSpreadsheetId: metadata.sourceSpreadsheetId || "",
+    sourceSheetName: metadata.sourceSheetName || "",
+    athlete: prepared.athlete || "",
+    meta: Array.isArray(prepared.meta) ? prepared.meta : [],
+    globalNotes: Array.isArray(prepared.globalNotes) ? prepared.globalNotes : [],
+    weeks: prepared.weeks,
+  };
+}
+
 function prepareRoutine(source) {
   return {
-    ...source,
-    weeks: source.weeks.map((week) => ({
-      ...week,
-      id: week.id,
-      days: week.days.map((day) => ({
-        ...day,
-        id: day.id,
-        exercises: day.exercises.map((exercise) => ({
-          ...exercise,
-          id: slugify(exercise.name),
-          group: normalizeGroup(exercise.group, exercise.name),
+    athlete: source.athlete || "Rutina",
+    meta: Array.isArray(source.meta) ? source.meta.filter(Boolean) : [],
+    globalNotes: Array.isArray(source.globalNotes) ? source.globalNotes.filter(Boolean) : [],
+    weeks: (source.weeks || []).map((week, weekIndex) => ({
+      id: week.id || `week-${weekIndex + 1}`,
+      label: week.label || `Semana ${weekIndex + 1}`,
+      days: (week.days || []).map((day, dayIndex) => ({
+        id: day.id || `day-${dayIndex + 1}`,
+        label: day.label || `Dia ${dayIndex + 1}`,
+        focus: day.focus || "",
+        exercises: (day.exercises || []).map((exercise, exerciseIndex) => ({
+          id: exercise.id || slugify(`${exercise.name || `Ejercicio ${exerciseIndex + 1}`}`),
+          name: exercise.name || `Ejercicio ${exerciseIndex + 1}`,
+          group: normalizeGroup(exercise.group || inferExerciseGroup(exercise.name), exercise.name || ""),
+          target: exercise.target || "-",
+          note: exercise.note || "",
         })),
       })),
     })),
   };
+}
+
+function inferExerciseGroup(exerciseName) {
+  return knownExerciseGroups[normalizeExerciseKey(exerciseName)] || "Grupo principal";
+}
+
+function normalizeExerciseKey(value) {
+  return slugify(value || "");
 }
 
 function normalizeGroup(group, exerciseName) {
@@ -328,11 +387,11 @@ function normalizeGroup(group, exerciseName) {
   if (group === "Abs" || group === "Core") {
     return "Core/Abs";
   }
-  return group;
+  return group || inferExerciseGroup(exerciseName);
 }
 
 function slugify(value) {
-  return String(value)
+  return String(value || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -340,7 +399,36 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
+function createRoutineId() {
+  return `routine-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+}
+
+function getActiveRoutine() {
+  return savedState.routinesById[savedState.activeRoutineId] || defaultRoutineRecord;
+}
+
+function ensureActiveRoutineSelection() {
+  const routine = getActiveRoutine();
+  if (!routine.weeks.length) {
+    selectedWeekId = "";
+    selectedDayId = "";
+    return;
+  }
+
+  const weekExists = routine.weeks.some((week) => week.id === selectedWeekId);
+  if (!weekExists) {
+    selectedWeekId = routine.weeks[0].id;
+  }
+
+  const currentWeek = routine.weeks.find((week) => week.id === selectedWeekId) || routine.weeks[0];
+  const dayExists = currentWeek.days.some((day) => day.id === selectedDayId);
+  if (!dayExists) {
+    selectedDayId = currentWeek.days[0]?.id || "";
+  }
+}
+
 function renderHeader() {
+  const routine = getActiveRoutine();
   heroMeta.innerHTML = "";
   routine.meta.forEach((item) => {
     const chip = document.createElement("span");
@@ -349,17 +437,30 @@ function renderHeader() {
   });
 }
 
+function renderRoutineManager() {
+  const routine = getActiveRoutine();
+  const sourceLabel = routine.sourceSpreadsheetId
+    ? `Importada ${formatDisplayDate(routine.importedAt)} · ${routine.sourceSheetName || "Primera pestaña"}`
+    : "Rutina embebida en la app";
+
+  routineNameNode.textContent = routine.routineName;
+  routineMetaNode.textContent = sourceLabel;
+  applyImportStatus();
+}
+
 function renderSelectors() {
   renderWeekCarousel();
   renderDayCarousel();
-  resetDayButton.addEventListener("click", resetCurrentDayProgress);
 }
 
-function bindSyncActions() {
+function bindActions() {
+  resetDayButton.addEventListener("click", resetCurrentDayProgress);
   saveSheetsButton.addEventListener("click", saveSessionToSheets);
+  routineImportButton.addEventListener("click", importRoutineFromSheet);
 }
 
 function renderWeekCarousel() {
+  const routine = getActiveRoutine();
   weekCarousel.innerHTML = "";
   routine.weeks.forEach((week) => {
     const button = document.createElement("button");
@@ -370,7 +471,7 @@ function renderWeekCarousel() {
     button.classList.toggle("active", week.id === selectedWeekId);
     button.addEventListener("click", () => {
       selectedWeekId = week.id;
-      selectedDayId = getCurrentWeek().days[0].id;
+      selectedDayId = getCurrentWeek().days[0]?.id || "";
       syncState = { state: "idle", message: "" };
       renderWeekCarousel();
       renderDayCarousel();
@@ -382,7 +483,11 @@ function renderWeekCarousel() {
 
 function renderDayCarousel() {
   dayCarousel.innerHTML = "";
-  getCurrentWeek().days.forEach((day) => {
+  const week = getCurrentWeek();
+  if (!week) {
+    return;
+  }
+  week.days.forEach((day) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "carousel-chip";
@@ -400,12 +505,28 @@ function renderDayCarousel() {
 }
 
 function renderDay() {
+  ensureActiveRoutineSelection();
+  const routine = getActiveRoutine();
   const day = getCurrentDay();
+  const week = getCurrentWeek();
+  if (!day || !week) {
+    dayTitle.textContent = routine.routineName;
+    dayFocus.textContent = "Sin dias cargados.";
+    exerciseList.innerHTML = "";
+    exerciseCount.textContent = "0";
+    completedCount.textContent = "0";
+    sessionPercent.textContent = "0%";
+    sessionReps.textContent = "0/0 series cargadas";
+    dayFooterSummary.textContent = "No hay rutina activa cargada.";
+    applySyncStatus();
+    return;
+  }
+
   const draft = getCurrentDraft();
   const totals = calculateSessionProgress(day.exercises, draft);
 
-  dayTitle.textContent = `${getCurrentWeek().label} · ${day.label}`;
-  dayFocus.textContent = day.focus;
+  dayTitle.textContent = `${week.label} · ${day.label}`;
+  dayFocus.textContent = day.focus || "Sin foco cargado.";
   exerciseCount.textContent = String(day.exercises.length);
   completedCount.textContent = String(day.exercises.filter((exercise) => getExerciseDraft(exercise, draft).done).length);
   renderSessionProgress(totals);
@@ -417,8 +538,16 @@ function renderDay() {
   day.exercises.forEach((exercise, index) => {
     const parsedTargets = parseTarget(exercise.target);
     const exerciseDraft = getExerciseDraft(exercise, draft);
-    const previousWorkout = findLatestHistoryEntry(exercise.id, getWorkoutKey(), "same-workout");
-    const previousOverall = findLatestHistoryEntry(exercise.id, getWorkoutKey(), "overall");
+    const sameWorkoutReference = findLatestHistoryEntry(exercise.id, {
+      routineId: routine.routineId,
+      workoutKey: getWorkoutKey(),
+      scope: "workout",
+    });
+    const overallReference = findLatestHistoryEntry(exercise.id, {
+      routineId: routine.routineId,
+      workoutKey: getWorkoutKey(),
+      scope: "overall",
+    });
     const isRepDriven = isRepDrivenExercise(exercise);
     const node = exerciseTemplate.content.firstElementChild.cloneNode(true);
 
@@ -428,8 +557,8 @@ function renderDay() {
     node.querySelector(".exercise-target").textContent = exercise.target;
     node.querySelector(".exercise-note").textContent = exercise.note || "Sin observacion puntual.";
     node.querySelector(".video-link").href = getExerciseVideoUrl(exercise.name);
-    node.querySelector(".previous-workout").textContent = formatHistoryReference(previousWorkout, isRepDriven);
-    node.querySelector(".previous-overall").textContent = formatHistoryReference(previousOverall, isRepDriven);
+    node.querySelector(".previous-workout").textContent = formatHistoryReference(sameWorkoutReference, isRepDriven);
+    node.querySelector(".previous-overall").textContent = formatHistoryReference(overallReference, isRepDriven);
 
     const done = node.querySelector(".exercise-done");
     const rpeField = node.querySelector(".field-rpe");
@@ -505,31 +634,36 @@ function renderSessionProgress(totals) {
 }
 
 function renderDayFooterSummary(totals, exerciseTotal) {
-  dayFooterSummary.textContent = `${totals.completedSets}/${totals.totalSets} series con dato · ${totals.doneExercises}/${exerciseTotal} ejercicios marcados`;
+  dayFooterSummary.textContent = `${totals.completedSets}/${totals.totalSets} series con dato | ${totals.doneExercises}/${exerciseTotal} ejercicios marcados`;
 }
 
 function getCurrentWeek() {
-  return routine.weeks.find((week) => week.id === selectedWeekId);
+  return getActiveRoutine().weeks.find((week) => week.id === selectedWeekId);
 }
 
 function getCurrentDay() {
-  return getCurrentWeek().days.find((day) => day.id === selectedDayId);
+  const week = getCurrentWeek();
+  return week ? week.days.find((day) => day.id === selectedDayId) : null;
 }
 
 function getWorkoutKey() {
   return `${selectedWeekId}:${selectedDayId}`;
 }
 
+function getDraftKey() {
+  return `${savedState.activeRoutineId}:${getWorkoutKey()}`;
+}
+
 function getCurrentDraft() {
-  const workoutKey = getWorkoutKey();
-  if (!savedState.draftsByWorkoutKey[workoutKey]) {
-    savedState.draftsByWorkoutKey[workoutKey] = {
+  const draftKey = getDraftKey();
+  if (!savedState.draftsByRoutineAndWorkoutKey[draftKey]) {
+    savedState.draftsByRoutineAndWorkoutKey[draftKey] = {
       sessionDate: getTodayDate(),
       exercises: {},
     };
     persistState();
   }
-  return savedState.draftsByWorkoutKey[workoutKey];
+  return savedState.draftsByRoutineAndWorkoutKey[draftKey];
 }
 
 function getExerciseDraft(exercise, draft = getCurrentDraft()) {
@@ -625,7 +759,75 @@ async function saveSessionToSheets() {
   }
 }
 
+async function importRoutineFromSheet() {
+  if (!sheetsConfig.importEndpoint) {
+    updateImportStatus("error", "Configura importEndpoint en app.js.");
+    return;
+  }
+
+  const sourceValue = routineSourceInput.value.trim();
+  const sourceSpreadsheetId = extractSpreadsheetId(sourceValue);
+  const sourceSheetName = routineSheetNameInput.value.trim();
+
+  if (!sourceSpreadsheetId) {
+    updateImportStatus("error", "Pega una URL o ID valido de Google Sheets.");
+    return;
+  }
+
+  routineImportButton.disabled = true;
+  updateImportStatus("loading", "Importando rutina...");
+
+  try {
+    const response = await fetch(sheetsConfig.importEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        spreadsheetId: sourceSpreadsheetId,
+        sheetName: sourceSheetName,
+      }),
+    });
+
+    let responseBody = {};
+    try {
+      responseBody = await response.json();
+    } catch {
+      responseBody = {};
+    }
+
+    if (!response.ok || responseBody.ok === false || !responseBody.routine) {
+      throw new Error(responseBody.error || `HTTP ${response.status}`);
+    }
+
+    const importedRoutine = createRoutineRecord(responseBody.routine, {
+      routineName: responseBody.routineName || responseBody.routine.routineName || "Rutina importada",
+      importedAt: new Date().toISOString(),
+      sourceSpreadsheetId,
+      sourceSheetName: responseBody.sheetName || sourceSheetName,
+    });
+
+    savedState.routinesById[importedRoutine.routineId] = importedRoutine;
+    savedState.activeRoutineId = importedRoutine.routineId;
+    selectedWeekId = importedRoutine.weeks[0]?.id || "";
+    selectedDayId = importedRoutine.weeks[0]?.days[0]?.id || "";
+    persistState();
+
+    renderHeader();
+    renderRoutineManager();
+    renderWeekCarousel();
+    renderDayCarousel();
+    renderDay();
+    updateImportStatus("success", `Rutina activa actualizada: ${importedRoutine.routineName}`);
+  } catch (error) {
+    updateImportStatus("error", `No se pudo importar: ${error.message}`);
+  } finally {
+    routineImportButton.disabled = false;
+  }
+}
+
 function buildSessionSnapshot() {
+  const routine = getActiveRoutine();
   const week = getCurrentWeek();
   const day = getCurrentDay();
   const workoutKey = getWorkoutKey();
@@ -636,6 +838,8 @@ function buildSessionSnapshot() {
 
   return {
     sessionId: createSessionId(),
+    routineId: routine.routineId,
+    routineName: routine.routineName,
     workoutKey,
     sessionDate,
     savedAt,
@@ -666,6 +870,8 @@ function buildSessionSnapshot() {
 function buildSheetPayload(snapshot) {
   return {
     sessionId: snapshot.sessionId,
+    routineId: snapshot.routineId,
+    routineName: snapshot.routineName,
     sessionDate: snapshot.sessionDate,
     savedAt: snapshot.savedAt,
     weekId: snapshot.weekId,
@@ -703,8 +909,22 @@ function applySyncStatus() {
     success: syncState.message || "Guardado en Sheets.",
     error: syncState.message || "No se pudo guardar.",
   };
-
   syncStatus.textContent = statusByState[syncState.state] || syncState.message;
+}
+
+function updateImportStatus(state, message = "") {
+  importState = { state, message };
+  applyImportStatus();
+}
+
+function applyImportStatus() {
+  const statusByState = {
+    idle: "Puedes reemplazar la rutina activa importando otra planilla.",
+    loading: importState.message || "Importando rutina...",
+    success: importState.message || "Rutina importada.",
+    error: importState.message || "No se pudo importar la rutina.",
+  };
+  routineImportStatus.textContent = statusByState[importState.state] || importState.message;
 }
 
 function parseTarget(target) {
@@ -865,16 +1085,27 @@ function isRepDrivenExercise(exercise) {
 }
 
 function resetCurrentDayProgress() {
-  delete savedState.draftsByWorkoutKey[getWorkoutKey()];
+  delete savedState.draftsByRoutineAndWorkoutKey[getDraftKey()];
   syncState = { state: "idle", message: "" };
   persistState();
   renderDay();
 }
 
-function findLatestHistoryEntry(exerciseId, workoutKey, mode) {
+function findLatestHistoryEntry(exerciseId, options) {
+  const preferred = searchHistory(exerciseId, options, true);
+  if (preferred) {
+    return preferred;
+  }
+  return searchHistory(exerciseId, options, false);
+}
+
+function searchHistory(exerciseId, options, sameRoutineOnly) {
   for (let index = savedState.sessionHistory.length - 1; index >= 0; index -= 1) {
     const session = savedState.sessionHistory[index];
-    if (mode === "same-workout" && session.workoutKey !== workoutKey) {
+    if (sameRoutineOnly && session.routineId !== options.routineId) {
+      continue;
+    }
+    if (options.scope === "workout" && session.workoutKey !== options.workoutKey) {
       continue;
     }
 
@@ -882,8 +1113,9 @@ function findLatestHistoryEntry(exerciseId, workoutKey, mode) {
     if (match) {
       return {
         sessionDate: session.sessionDate,
-        savedAt: session.savedAt,
-        entryMode: match.entryMode,
+        routineId: session.routineId,
+        routineName: session.routineName,
+        differentRoutine: session.routineId !== options.routineId,
         rpe: match.rpe,
         sets: match.sets,
       };
@@ -904,8 +1136,26 @@ function formatHistoryReference(reference, isRepDriven) {
     })
     .join(" | ");
 
+  const routineSuffix = reference.differentRoutine ? ` | ${reference.routineName}` : "";
   const rpeSuffix = reference.rpe ? ` | RPE ${reference.rpe}` : "";
-  return `${reference.sessionDate}: ${setSummary}${rpeSuffix}`;
+  return `${reference.sessionDate}: ${setSummary}${rpeSuffix}${routineSuffix}`;
+}
+
+function extractSpreadsheetId(value) {
+  if (!value) {
+    return "";
+  }
+  const directMatch = String(value).match(/[-\w]{25,}/);
+  const urlMatch = String(value).match(/\/spreadsheets\/d\/([-\w]+)/);
+  return (urlMatch && urlMatch[1]) || (directMatch && directMatch[0]) || "";
+}
+
+function formatDisplayDate(value) {
+  if (!value) {
+    return "";
+  }
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("es-AR");
 }
 
 function createSessionId() {
@@ -923,7 +1173,7 @@ function getExerciseVideoUrl(exerciseName) {
     "Press Inclinado c barra": "incline barbell press exercise",
     "Peck Deck": "pec deck fly exercise",
     "Peck Deck c pausa en el cierre": "pec deck fly exercise",
-    "Dorsalera": "lat pulldown exercise",
+    Dorsalera: "lat pulldown exercise",
     "Remo bajo": "seated cable row exercise",
     "Biceps c mancuerna bajada 3 segs": "dumbbell bicep curl slow eccentric exercise",
     "Tricep polea soga": "rope tricep pushdown exercise",
@@ -965,35 +1215,74 @@ function getTodayDate() {
 function loadState() {
   try {
     const parsed = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (parsed && parsed.draftsByWorkoutKey && Array.isArray(parsed.sessionHistory)) {
-      return parsed;
+    if (parsed && parsed.routinesById && parsed.activeRoutineId && parsed.draftsByRoutineAndWorkoutKey) {
+      return ensureDefaultRoutine(parsed);
     }
   } catch {
-    // Ignore and try legacy state.
+    // ignore
   }
 
   try {
     const legacy = JSON.parse(localStorage.getItem(legacyStorageKey) || "null");
     if (legacy && typeof legacy === "object") {
-      return migrateLegacyState(legacy);
+      return migrateFromV2(legacy);
     }
   } catch {
-    // Ignore and start clean.
+    // ignore
   }
 
+  try {
+    const olderLegacy = JSON.parse(localStorage.getItem(olderLegacyStorageKey) || "null");
+    if (olderLegacy && typeof olderLegacy === "object") {
+      return migrateFromV1(olderLegacy);
+    }
+  } catch {
+    // ignore
+  }
+
+  return createFreshState();
+}
+
+function createFreshState() {
   return {
-    draftsByWorkoutKey: {},
+    routinesById: {
+      [defaultRoutineId]: defaultRoutineRecord,
+    },
+    activeRoutineId: defaultRoutineId,
+    draftsByRoutineAndWorkoutKey: {},
     sessionHistory: [],
   };
 }
 
-function migrateLegacyState(legacy) {
-  const nextState = {
-    draftsByWorkoutKey: {},
-    sessionHistory: [],
-  };
+function ensureDefaultRoutine(state) {
+  if (!state.routinesById[defaultRoutineId]) {
+    state.routinesById[defaultRoutineId] = defaultRoutineRecord;
+  }
+  if (!state.activeRoutineId || !state.routinesById[state.activeRoutineId]) {
+    state.activeRoutineId = defaultRoutineId;
+  }
+  state.draftsByRoutineAndWorkoutKey = state.draftsByRoutineAndWorkoutKey || {};
+  state.sessionHistory = Array.isArray(state.sessionHistory) ? state.sessionHistory : [];
+  return state;
+}
 
-  routine.weeks.forEach((week) => {
+function migrateFromV2(legacy) {
+  const state = createFreshState();
+  Object.entries(legacy.draftsByWorkoutKey || {}).forEach(([workoutKey, draft]) => {
+    state.draftsByRoutineAndWorkoutKey[`${defaultRoutineId}:${workoutKey}`] = draft;
+  });
+
+  state.sessionHistory = (legacy.sessionHistory || []).map((session) => ({
+    ...session,
+    routineId: session.routineId || defaultRoutineId,
+    routineName: session.routineName || embeddedRoutineName,
+  }));
+  return state;
+}
+
+function migrateFromV1(legacy) {
+  const state = createFreshState();
+  defaultRoutineRecord.weeks.forEach((week) => {
     week.days.forEach((day) => {
       const workoutKey = `${week.id}:${day.id}`;
       const legacyDayState = legacy[workoutKey];
@@ -1010,34 +1299,28 @@ function migrateLegacyState(legacy) {
 
         const parsedTargets = parseTarget(exercise.target);
         const legacySets = Array.isArray(legacyExercise.sets) ? legacyExercise.sets : [];
-        const normalizedSets = parsedTargets.map((target, index) => {
-          const value = legacySets[index] || "";
-          return {
-            setIndex: index,
-            targetKind: target.kind,
-            targetDisplay: target.display,
-            targetNumeric: target.numeric,
-            actualReps: isRepDrivenExercise(exercise) ? value : "",
-            actualWeight: isRepDrivenExercise(exercise) ? "" : value,
-          };
-        });
-
         exercises[exercise.id] = {
           done: Boolean(legacyExercise.done),
           rpe: legacyExercise.rpe || "",
           note: legacyExercise.note || "",
-          sets: normalizedSets,
+          sets: parsedTargets.map((target, index) => ({
+            setIndex: index,
+            targetKind: target.kind,
+            targetDisplay: target.display,
+            targetNumeric: target.numeric,
+            actualReps: isRepDrivenExercise(exercise) ? legacySets[index] || "" : "",
+            actualWeight: isRepDrivenExercise(exercise) ? "" : legacySets[index] || "",
+          })),
         };
       });
 
-      nextState.draftsByWorkoutKey[workoutKey] = {
+      state.draftsByRoutineAndWorkoutKey[`${defaultRoutineId}:${workoutKey}`] = {
         sessionDate: legacyDayState.sessionDate || getTodayDate(),
         exercises,
       };
     });
   });
-
-  return nextState;
+  return state;
 }
 
 function persistState() {

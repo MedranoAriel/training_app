@@ -2,6 +2,8 @@ const WORKOUT_LOG_SHEET = "Workout Log";
 const EXPECTED_SECRET = "CHANGE_ME";
 const HEADERS = [
   "session_id",
+  "routine_id",
+  "routine_name",
   "session_date",
   "saved_at",
   "week_id",
@@ -33,6 +35,10 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "Invalid secret." });
     }
 
+    if (payload.action === "importRoutine") {
+      return handleImportRoutine(payload);
+    }
+
     if (!payload.spreadsheetId) {
       return jsonResponse({ ok: false, error: "Missing spreadsheetId." });
     }
@@ -45,6 +51,8 @@ function doPost(e) {
     const sheet = getOrCreateLogSheet(spreadsheet);
     const rows = payload.exercises.map((exercise) => [
       payload.sessionId || "",
+      payload.routineId || "",
+      payload.routineName || "",
       payload.sessionDate || "",
       payload.savedAt || "",
       payload.weekId || "",
@@ -101,4 +109,117 @@ function jsonResponse(body) {
   return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(
     ContentService.MimeType.JSON,
   );
+}
+
+function handleImportRoutine(payload) {
+  if (!payload.sourceSpreadsheetId) {
+    return jsonResponse({ ok: false, error: "Missing sourceSpreadsheetId." });
+  }
+
+  const spreadsheet = SpreadsheetApp.openById(payload.sourceSpreadsheetId);
+  const sheet = payload.sourceSheetName
+    ? spreadsheet.getSheetByName(payload.sourceSheetName)
+    : spreadsheet.getSheets()[0];
+
+  if (!sheet) {
+    return jsonResponse({ ok: false, error: "Sheet tab not found." });
+  }
+
+  const values = sheet.getDataRange().getDisplayValues();
+  const routine = parseRoutineSheet(values, spreadsheet.getName());
+
+  return jsonResponse({
+    ok: true,
+    routine,
+    routineName: spreadsheet.getName(),
+    sheetName: sheet.getName(),
+  });
+}
+
+function parseRoutineSheet(values, spreadsheetName) {
+  const firstWeekRow = findFirstWeekRow(values);
+  const columnAValues = values.slice(0, firstWeekRow).map((row) => (row[0] || "").trim()).filter(Boolean);
+  const meta = columnAValues.slice(0, 5);
+  const globalNotes = columnAValues.slice(5);
+  const weekRows = findWeekRows(values);
+  const dayBlocks = [2, 8, 14];
+  const weeks = weekRows.map((startRow, weekIndex) => {
+    const nextWeekRow = weekRows[weekIndex + 1] || values.length;
+    const weekLabel = readCell(values, startRow, 3) || `Semana ${weekIndex + 1}`;
+    return {
+      id: `week-${weekIndex + 1}`,
+      label: weekLabel,
+      days: dayBlocks.map((baseColumn, dayIndex) => parseDayBlock(values, startRow, nextWeekRow, baseColumn, dayIndex)),
+    };
+  });
+
+  return {
+    athlete: spreadsheetName || "Rutina importada",
+    routineName: spreadsheetName || "Rutina importada",
+    meta,
+    globalNotes,
+    weeks,
+  };
+}
+
+function parseDayBlock(values, startRow, endRow, baseColumn, dayIndex) {
+  const dayLabel = readCell(values, startRow + 1, baseColumn + 1) || `Dia ${dayIndex + 1}`;
+  const exercises = [];
+
+  for (let rowIndex = startRow + 2; rowIndex < endRow; rowIndex += 1) {
+    const name = readCell(values, rowIndex, baseColumn + 1);
+    const target = readCell(values, rowIndex, baseColumn + 2);
+    const observation = readCell(values, rowIndex, baseColumn);
+    const rpe = readCell(values, rowIndex, baseColumn + 3);
+
+    if (!name && !target) {
+      continue;
+    }
+
+    if (!name || /^semana\s+/i.test(name) || /^dia\s+/i.test(name)) {
+      continue;
+    }
+
+    let note = observation;
+    if (rpe) {
+      note = note ? `${note} RPE marcado: ${rpe}.` : `RPE marcado: ${rpe}.`;
+    }
+
+    exercises.push({
+      name,
+      group: "",
+      target: target || "-",
+      note,
+    });
+  }
+
+  return {
+    id: `day-${dayIndex + 1}`,
+    label: dayLabel,
+    focus: "",
+    exercises,
+  };
+}
+
+function findFirstWeekRow(values) {
+  for (let rowIndex = 0; rowIndex < values.length; rowIndex += 1) {
+    if (/^semana\s+/i.test(readCell(values, rowIndex, 3))) {
+      return rowIndex;
+    }
+  }
+  return 5;
+}
+
+function findWeekRows(values) {
+  const rows = [];
+  for (let rowIndex = 0; rowIndex < values.length; rowIndex += 1) {
+    if (/^semana\s+/i.test(readCell(values, rowIndex, 3))) {
+      rows.push(rowIndex);
+    }
+  }
+  return rows;
+}
+
+function readCell(values, rowIndex, columnIndex) {
+  return ((values[rowIndex] || [])[columnIndex] || "").trim();
 }

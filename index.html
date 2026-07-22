@@ -23,6 +23,28 @@
       </header>
 
       <main class="layout">
+        <section class="panel routine-manager">
+          <div class="routine-current">
+            <p class="section-label">Rutina activa</p>
+            <h2 id="routine-name"></h2>
+            <p id="routine-meta" class="muted"></p>
+          </div>
+          <div class="routine-import">
+            <label class="full-width">
+              <span>Sheet URL o ID</span>
+              <input id="routine-source" type="text" placeholder="https://docs.google.com/spreadsheets/d/... o ID" />
+            </label>
+            <label>
+              <span>Pestaña</span>
+              <input id="routine-sheet-name" type="text" placeholder="Hoja 1" />
+            </label>
+            <button id="import-routine" class="ghost-button" type="button">
+              Importar rutina
+            </button>
+            <p id="routine-import-status" class="muted"></p>
+          </div>
+        </section>
+
         <section class="panel controls">
           <div class="control-group">
             <label>Semana</label>
