@@ -525,14 +525,7 @@ function renderDay() {
   const draft = getCurrentDraft();
   const totals = calculateSessionProgress(day.exercises, draft);
 
-  dayTitle.textContent = `${week.label} · ${day.label}`;
-  dayFocus.textContent = day.focus || "Sin foco cargado.";
-  exerciseCount.textContent = String(day.exercises.length);
-  completedCount.textContent = String(day.exercises.filter((exercise) => getExerciseDraft(exercise, draft).done).length);
-  renderSessionProgress(totals);
-  sessionDateInput.value = draft.sessionDate || getTodayDate();
-  renderDayFooterSummary(totals, day.exercises.length);
-  applySyncStatus();
+  renderDaySummary(day, week, draft, totals);
 
   exerciseList.innerHTML = "";
   day.exercises.forEach((exercise, index) => {
@@ -568,6 +561,7 @@ function renderDay() {
 
     done.checked = exerciseDraft.done;
     node.classList.toggle("done", done.checked);
+    node.classList.toggle("collapsed", done.checked);
     rpeField.value = exerciseDraft.rpe;
     noteField.value = exerciseDraft.note;
     setLoggerTitle.textContent = "Serie";
@@ -597,7 +591,7 @@ function renderDay() {
           }
           return { ...current, sets: nextSets };
         });
-        renderDay();
+        refreshDaySummary();
       });
 
       wrapper.appendChild(setNumber);
@@ -609,6 +603,13 @@ function renderDay() {
     done.addEventListener("change", () => {
       updateExerciseDraft(exercise, (current) => ({ ...current, done: done.checked }));
       renderDay();
+    });
+
+    node.querySelector(".exercise-top").addEventListener("click", () => {
+      if (!node.classList.contains("collapsed")) {
+        return;
+      }
+      node.classList.remove("collapsed");
     });
 
     rpeField.addEventListener("input", () => {
@@ -624,8 +625,30 @@ function renderDay() {
 
   sessionDateInput.oninput = () => {
     updateSessionDate(sessionDateInput.value || getTodayDate());
-    renderDay();
+    refreshDaySummary();
   };
+}
+
+function renderDaySummary(day, week, draft, totals) {
+  dayTitle.textContent = `${week.label} · ${day.label}`;
+  dayFocus.textContent = day.focus || "Sin foco cargado.";
+  exerciseCount.textContent = String(day.exercises.length);
+  completedCount.textContent = String(day.exercises.filter((exercise) => getExerciseDraft(exercise, draft).done).length);
+  renderSessionProgress(totals);
+  sessionDateInput.value = draft.sessionDate || getTodayDate();
+  renderDayFooterSummary(totals, day.exercises.length);
+  applySyncStatus();
+}
+
+function refreshDaySummary() {
+  const day = getCurrentDay();
+  const week = getCurrentWeek();
+  if (!day || !week) {
+    return;
+  }
+  const draft = getCurrentDraft();
+  const totals = calculateSessionProgress(day.exercises, draft);
+  renderDaySummary(day, week, draft, totals);
 }
 
 function renderSessionProgress(totals) {

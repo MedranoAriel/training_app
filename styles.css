@@ -304,6 +304,27 @@ textarea {
   color: var(--done);
 }
 
+.exercise-card.collapsed {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.exercise-card.collapsed .exercise-top {
+  align-items: center;
+  cursor: pointer;
+}
+
+.exercise-card.collapsed .exercise-order,
+.exercise-card.collapsed .exercise-group,
+.exercise-card.collapsed .exercise-actions,
+.exercise-card.collapsed .exercise-grid,
+.exercise-card.collapsed .previous-performance,
+.exercise-card.collapsed .exercise-note,
+.exercise-card.collapsed .log-grid,
+.exercise-card.collapsed .exercise-footer {
+  display: none;
+}
+
 .done-toggle {
   display: inline-flex;
   gap: 8px;
