@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routine Progress Report</title>
+  <style>
+    :root {
+      --bg: #f5efe3;
+      --panel: #fffaf2;
+      --ink: #2f241c;
+      --muted: #6f6257;
+      --accent: #c5662f;
+      --border: #e7dac9;
+      --good: #2f7a4b;
+      --shadow: 0 18px 40px rgba(73, 44, 22, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(197, 102, 47, 0.12), transparent 28%),
+        linear-gradient(180deg, #fbf5ec 0%, var(--bg) 100%);
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .hero,
+    .panel,
+    .exercise-card {
+      background: rgba(255, 250, 242, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .hero-grid,
+    .summary-grid,
+    .highlights-grid,
+    .exercise-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      margin: 24px 0;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .highlights-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .highlight {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .highlight strong {
+      color: var(--ink);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(197, 102, 47, 0.12);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: #fcf7ef;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .exercise-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .exercise-card {
+      padding: 20px;
+    }
+
+    .exercise-card ul,
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .exercise-card li,
+    .panel li {
+      margin-bottom: 8px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .footer-note {
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 20px 14px 40px;
+      }
+
+      .hero,
+      .panel,
+      .exercise-card {
+        border-radius: 20px;
+        padding: 18px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Workout Analysis</div>
+      <h1>Routine Progress Report</h1>
+      <p>Full 4-week block review based on the synced <strong>Workout Log</strong> entries in Google Sheets.</p>
+      <p class="footer-note">Source sheet: <a href="https://docs.google.com/spreadsheets/d/112vqsQMTjfqTiTlKkUrLdb2njClewzyhV73mnmIDnGg/edit" target="_blank" rel="noreferrer">Copia de Ariel Medrano</a></p>
+
+      <div class="summary-grid">
+        <article class="stat">
+          <span class="stat-label">Planned Sessions</span>
+          <span class="stat-value">12 / 12</span>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Adherence</span>
+          <span class="stat-value">100%</span>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Saved Workouts</span>
+          <span class="stat-value">13</span>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Partial Saves</span>
+          <span class="stat-value">1</span>
+        </article>
+      </div>
+
+      <p>The full four-week routine is now represented in the log. The only duplicate save is <strong>Semana 1 - Dia 2</strong>, first saved at <strong>74%</strong> on <strong>July 2, 2026</strong> and later completed at <strong>100%</strong> on <strong>July 4, 2026</strong>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Block Summary</h2>
+      <div class="highlights-grid">
+        <article class="highlight">
+          <div class="tag">Consistency</div>
+          <p>Every planned session in the block is now logged. Weeks 2, 3, and 4 were completed cleanly, and week 1 is now fully backfilled.</p>
+        </article>
+        <article class="highlight">
+          <div class="tag">Best Trend</div>
+          <p><strong>Press Militar c barra sentado</strong> is the clearest standout, moving from an early top set of <strong>10</strong> to <strong>35</strong>.</p>
+        </article>
+        <article class="highlight">
+          <div class="tag">Lower Body</div>
+          <p><strong>Gemelo en prensa</strong>, <strong>Estocada</strong>, and some posterior-chain work show the strongest lower-body progress.</p>
+        </article>
+        <article class="highlight">
+          <div class="tag">Caveat</div>
+          <p>Mobility drills, RIR-based work, and some older rows are less precise for exact set-by-set comparison because the logging format evolved over time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Top Comparable Progressions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Exercise</th>
+            <th>Baseline</th>
+            <th>Best</th>
+            <th>Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Press Militar c barra sentado</td>
+            <td>10</td>
+            <td>35</td>
+            <td class="good">+25</td>
+          </tr>
+          <tr>
+            <td>Gemelo en prensa</td>
+            <td>72</td>
+            <td>90</td>
+            <td class="good">+18</td>
+          </tr>
+          <tr>
+            <td>Dorsalera</td>
+            <td>41</td>
+            <td>54</td>
+            <td class="good">+13</td>
+          </tr>
+          <tr>
+            <td>Estocada</td>
+            <td>20</td>
+            <td>30</td>
+            <td class="good">+10</td>
+          </tr>
+          <tr>
+            <td>Press Inclinado c barra</td>
+            <td>40</td>
+            <td>47.5</td>
+            <td class="good">+7.5</td>
+          </tr>
+          <tr>
+            <td>Rumano c mancuernas</td>
+            <td>48</td>
+            <td>52</td>
+            <td class="good">+4</td>
+          </tr>
+          <tr>
+            <td>Preacher Curl</td>
+            <td>5</td>
+            <td>17.5</td>
+            <td class="good">+12.5</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="footer-note">For <strong>Preacher Curl</strong>, the earliest saved entry is unusually low, so the trend is positive but less representative than the pressing and calf progressions.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Exercise-By-Exercise Report</h2>
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="tag">Day 1</div>
+          <h3>Torso, hombro y postura</h3>
+          <ul>
+            <li><strong>Manguito Rotador:</strong> stable around <strong>2.5-3</strong>. Good control/prehab consistency, not a movement that needs aggressive overload.</li>
+            <li><strong>Rotaciones Toracicas:</strong> mobility drill, logged consistently, no load progression expected.</li>
+            <li><strong>Pullover c pausa al final:</strong> mild progress, but not a clean upward line. Mostly maintenance with one stronger session.</li>
+            <li><strong>Press Inclinado c barra:</strong> clear improvement from <strong>40</strong> to <strong>47.5</strong>.</li>
+            <li><strong>Peck Deck:</strong> solid accessory chest progress, moving from roughly <strong>32|36|41</strong> to <strong>41|45|45</strong>.</li>
+            <li><strong>Dorsalera:</strong> one of the best pulling trends in the block, reaching <strong>54</strong>.</li>
+            <li><strong>Remo bajo:</strong> mostly flat around <strong>36</strong>, with a small late jump to <strong>41</strong>.</li>
+            <li><strong>Biceps c mancuerna bajada 3 segs:</strong> flat at <strong>10</strong>. More execution-focused than overload-focused.</li>
+            <li><strong>Tricep polea</strong> variants: mixed because the exercise setup changes across the block.</li>
+            <li><strong>Band Twist:</strong> no useful progression signal because reps-mode entries are mostly empty or zero.</li>
+            <li><strong>Inferiores paralela fondos:</strong> small improvement, ending around <strong>20-21</strong> reps.</li>
+          </ul>
+        </article>
+
+        <article class="exercise-card">
+          <div class="tag">Day 2</div>
+          <h3>Movilidad, piernas y estabilidad</h3>
+          <ul>
+            <li><strong>Facepull:</strong> clear shoulder accessory progress, from around <strong>4.5|6.8|6.8</strong> to <strong>11|11|11</strong>.</li>
+            <li><strong>Dorsiflexion</strong>, <strong>90 90 cadera</strong>, <strong>Spiderman Stretch:</strong> mobility work, tracked consistently.</li>
+            <li><strong>Sentadilla bulgara:</strong> modest but real improvement, moving into steady <strong>25</strong> work in week 4.</li>
+            <li><strong>Hiperextensiones:</strong> good jump from unloaded or <strong>10</strong> work to consistent <strong>20</strong>.</li>
+            <li><strong>Sillon Cuadriceps:</strong> overall improved, though exact comparison is affected by changing set structures.</li>
+            <li><strong>Sillon Isquiotibial:</strong> modest improvement from early <strong>32-36</strong> toward <strong>41-45</strong>.</li>
+            <li><strong>Gemelo en prensa:</strong> one of the strongest lower-body signals, improving from <strong>72</strong> to <strong>90</strong>.</li>
+            <li><strong>Lateral Raises:</strong> small progression from about <strong>5-6</strong> to <strong>6-7</strong>.</li>
+            <li><strong>Posteriores c polea:</strong> mostly flat at <strong>4.5</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="exercise-card">
+          <div class="tag">Day 3</div>
+          <h3>Espalda, brazos y asistencia</h3>
+          <ul>
+            <li><strong>Facepull:</strong> strong upward trend from <strong>4.5|9.1</strong> to as high as <strong>14|18</strong>.</li>
+            <li><strong>Retraccion escapulas:</strong> the early <strong>0</strong> entries mean bodyweight hanging work, not a missed set. Later weighted entries reflect a switch to machine-based loading, so the exercise shows a progression in setup rather than one clean load curve.</li>
+            <li><strong>Rotaciones Escorpion:</strong> mobility drill, no real progression target.</li>
+            <li><strong>Aductores:</strong> modest improvement, mostly from <strong>45</strong> to <strong>50</strong>.</li>
+            <li><strong>Abductores:</strong> stronger improvement, moving from the low <strong>40-50</strong> range to <strong>63</strong>.</li>
+            <li><strong>Estocada:</strong> clear progression from <strong>20|20|20</strong> to <strong>20|25|30</strong>.</li>
+            <li><strong>Rumano c mancuernas:</strong> small but real improvement from <strong>48</strong> to <strong>52</strong>.</li>
+            <li><strong>Dominada supino:</strong> meaningful progress; external load rises from <strong>36</strong> to <strong>40</strong>, and rep notes also improve.</li>
+            <li><strong>Fondos en paralelas:</strong> not directly comparable across the whole block. The week 4 improvement comes from switching to a bench-assisted version rather than progressing the same parallel-bars setup.</li>
+            <li><strong>Press Militar c barra sentado:</strong> the biggest standout in the block.</li>
+            <li><strong>Preacher Curl:</strong> good improvement, especially in later weeks.</li>
+            <li><strong>Tricep polea agarre recto:</strong> mixed but generally positive, though less clean than preacher curl.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Overall Read</h2>
+      <ul>
+        <li><strong>Strongest progress:</strong> vertical pressing, incline pressing, dorsal pulling, calves, and selected unilateral lower-body work.</li>
+        <li><strong>Stable but less impressive:</strong> some arm accessories, posterior deltoid isolation, and pullover work.</li>
+        <li><strong>Hardest to evaluate:</strong> mobility drills, core work, and any movement where notation or setup changed between weeks, such as <strong>Retraccion escapulas</strong> moving from bodyweight hanging work to machine loading.</li>
+        <li><strong>Main conclusion:</strong> the full block shows both complete adherence and real strength gains in the main comparable lifts.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
