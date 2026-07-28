@@ -1400,9 +1400,30 @@ function createFreshState() {
 }
 
 function ensureDefaultRoutine(state) {
-  if (!state.routinesById[defaultRoutineId]) {
-    state.routinesById[defaultRoutineId] = defaultRoutineRecord;
-  }
+  const existingDefaultRoutine = state.routinesById[defaultRoutineId] || {};
+  state.routinesById[defaultRoutineId] = {
+    ...defaultRoutineRecord,
+    importedAt: existingDefaultRoutine.importedAt || defaultRoutineRecord.importedAt,
+  };
+
+  Object.entries(state.routinesById).forEach(([routineId, routine]) => {
+    if (
+      routineId !== defaultRoutineId
+      && routine?.routineName === embeddedRoutineName
+      && Array.isArray(routine.weeks)
+      && routine.weeks.length < defaultRoutineRecord.weeks.length
+    ) {
+      state.routinesById[routineId] = {
+        ...defaultRoutineRecord,
+        routineId,
+        routineName: routine.routineName || embeddedRoutineName,
+        importedAt: routine.importedAt || defaultRoutineRecord.importedAt,
+        sourceSpreadsheetId: routine.sourceSpreadsheetId || "",
+        sourceSheetName: routine.sourceSheetName || "",
+      };
+    }
+  });
+
   if (!state.activeRoutineId || !state.routinesById[state.activeRoutineId]) {
     state.activeRoutineId = defaultRoutineId;
   }
