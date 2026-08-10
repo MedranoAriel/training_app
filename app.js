@@ -1,15 +1,14 @@
 const rawRoutine = {
   athlete: "Ariel",
   meta: [
-    "60-80 mins aproximados",
-    "Corre lunes, miercoles y viernes",
-    "Maraton 20 de septiembre",
+    "Reforzar rodilla",
+    "Trabajo de agarre",
+    "Plio",
+    "Bloque principal sin DIA ABS",
   ],
   globalNotes: [
-    "Tendinitis manguito rotador",
-    "Esguince menisco rodilla derecha ya curado",
-    "Objetivo: evitar lesiones",
-    "Objetivo: ayudar a la postura y zona media/hombros",
+    "Rutina tomada de Hoja 2.",
+    "Se excluye el bloque accesorio DIA ABS.",
   ],
   weeks: [
     {
@@ -19,56 +18,53 @@ const rawRoutine = {
         {
           id: "day-1",
           label: "Dia 1",
-          focus: "Torso, hombro y postura",
+          focus: "Torso, empuje, tiron y agarre",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "Exala en los extremos, es relajado este." },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", note: "Hace 2 series de entrada en calor mas livianas hasta llegar al peso de trabajo." },
-            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", note: "Subi el peso en cada serie." },
-            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", note: "La primera de trabajo tiene que costar un poco. Agarre prono." },
-            { name: "Remo bajo", group: "Espalda", target: "3x12", note: "Agarre prono = palmas hacia adelante." },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
-            { name: "Tricep polea soga", group: "Triceps", target: "3x8 10 12", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "Brazos firmes; rota principalmente el tronco." },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "Si dice @, son las repeticiones que dejas en el tanque." },
+            { name: "Manguito Rotador", group: "Hombros", target: "2x10", note: "El codo nunca se despega del torso." },
+            { name: "Press Pallof", group: "Core/Abs", target: "2x10", note: "Se tiene que ver como si no te empujara hacia un costado." },
+            { name: "Facepull", group: "Hombros", target: "2x10", note: "" },
+            { name: "Banco Plano c barra", group: "Pecho", target: "4x10 10 8 8", note: "" },
+            { name: "Press Inclinado c mancuernas", group: "Pecho", target: "3x12", note: "" },
+            { name: "Remo polea", group: "Espalda", target: "3x12 10 8", note: "Concentra al final, mini pausita." },
+            { name: "Dorsalera agarre prono", group: "Espalda", target: "4x8", note: "Palma mira hacia adelante." },
+            { name: "Triceps polea recta", group: "Triceps", target: "4x8 8 10 12", note: "Bien pegadito a la maquina." },
+            { name: "Biceps polea soga", group: "Biceps", target: "4x8 8 10 12", note: "" },
+            { name: "Antebrazo flexion polea", group: "Antebrazos", target: "3x8", note: "" },
           ],
         },
         {
           id: "day-2",
           label: "Dia 2",
-          focus: "Movilidad, piernas y estabilidad",
+          focus: "Rodilla, piernas y movilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", note: "Pausa al final. Posicion final como de arriba las manos." },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "Rodilla hacia adelante sin levantar el talon." },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "Rota lo menos posible el tronco." },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "Animate a sostener un disco con brazos estirados." },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "Si hay maquina, mejor por practicidad." },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Dorsiflexión", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Sentadilla isometrica pared", group: "Cuadriceps", target: "1x30 segs", note: "" },
+            { name: "Sillón Isquios", group: "Isquiotibiales", target: "3x8 10 10", note: "" },
+            { name: "Sentadilla Smith", group: "Cuadriceps", target: "3x10", note: "Es la maquina guiada de la esquina." },
+            { name: "Sillón Cuadriceps bajada lenta", group: "Cuadriceps", target: "4x8", note: "" },
+            { name: "Peso Muerto Rumano c mancuernas", group: "Isquiotibiales", target: "3x8 8 6", note: "Rodillas bien fijas. Leve flexion de rodillas." },
+            { name: "Gemelo en step", group: "Gemelos", target: "3x @1", note: "" },
+            { name: "Abdominales en máquina", group: "Core/Abs", target: "3x12", note: "Busca arrancar estirado. Acerca el esternon a la pelvis." },
+            { name: "Inferiores en paralela fondos", group: "Core/Abs", target: "3x @1", note: "" },
           ],
         },
         {
           id: "day-3",
           label: "Dia 3",
-          focus: "Espalda, brazos y asistencia",
+          focus: "Hombros, asistencia y plio",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "Poco movimiento y poco peso." },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "Estos dos se pueden supersetear." },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", note: "Baja controlado hasta donde te sientas comodo." },
-            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", note: "Supino = palma mira hacia vos." },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "Si esta ocupado puede ser parado." },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "Agarre recto." },
+            { name: "Laterales en maquina de hiperextensiones", group: "Hombros", target: "2x10", note: "Aprovecha a estirar bien abajo. Controlado con pausitas." },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x8", note: "" },
+            { name: "Tibiales c banda", group: "Tibiales", target: "2x10", note: "" },
+            { name: "Estocada corta", group: "Cuadriceps", target: "3x8", note: "Pasito mas corto, la vas a sentir mas en rodillas." },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "Podria ser con mancuerna rusa o con peso corporal." },
+            { name: "DJ", group: "Pliometria", target: "3x4", note: "Fuerza reactiva, salto maximo, busca altura." },
+            { name: "Fondos", group: "Pecho", target: "3x @1", note: "1 de aproximacion de entrada en calor, menos repes." },
+            { name: "Press Militar en Smith sentado", group: "Hombros", target: "3x10/12", note: "Podria ser en maquina." },
+            { name: "Trapecios en maquina Smith", group: "Trapecios", target: "3x15", note: "Si esta muy jodido el agarre, hace agarre mixto." },
+            { name: "Vuelos laterales en polea", group: "Hombros", target: "3x10/12", note: "Tiene que subir el codo mas que la mano." },
+            { name: "Isometric Hold Dominada", group: "Espalda", target: "2x40 segs", note: "Colgate en la barra, muy bueno para la columna dejarse estirar." },
           ],
         },
       ],
@@ -80,56 +76,53 @@ const rawRoutine = {
         {
           id: "day-1",
           label: "Dia 1",
-          focus: "Torso, hombro y postura",
+          focus: "Torso, empuje, tiron y agarre",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", note: "RPE marcado: 9." },
-            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", note: "RPE marcado: 9." },
-            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", note: "RPE marcado: 8-9." },
-            { name: "Remo bajo", group: "Espalda", target: "3x12", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "RPE marcado: 10." },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "RPE marcado: 10." },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
+            { name: "Manguito Rotador", group: "Hombros", target: "2x10", note: "" },
+            { name: "Press Pallof", group: "Core/Abs", target: "2x10", note: "" },
+            { name: "Facepull", group: "Hombros", target: "2x10", note: "" },
+            { name: "Banco Plano c barra", group: "Pecho", target: "4x10 10 8 8", note: "" },
+            { name: "Press Inclinado c mancuernas", group: "Pecho", target: "3x12", note: "" },
+            { name: "Remo polea", group: "Espalda", target: "3x12 10 8", note: "La verdad es que todo ejercicio de espalda trabaja agarre." },
+            { name: "Dorsalera agarre prono", group: "Espalda", target: "4x8", note: "" },
+            { name: "Triceps polea recta", group: "Triceps", target: "4x8 8 10 12", note: "" },
+            { name: "Biceps polea soga", group: "Biceps", target: "4x8 8 10 12", note: "" },
+            { name: "Antebrazo flexion polea", group: "Antebrazos", target: "3x8", note: "" },
           ],
         },
         {
           id: "day-2",
           label: "Dia 2",
-          focus: "Movilidad, piernas y estabilidad",
+          focus: "Rodilla, piernas y movilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
             { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
+            { name: "Dorsiflexión", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Sentadilla isometrica pared", group: "Cuadriceps", target: "1x30 segs", note: "" },
+            { name: "Sillón Isquios", group: "Isquiotibiales", target: "3x8 10 10", note: "" },
+            { name: "Sentadilla Smith", group: "Cuadriceps", target: "3x10", note: "Panza bien dura." },
+            { name: "Sillón Cuadriceps bajada lenta", group: "Cuadriceps", target: "4x8", note: "" },
+            { name: "Peso Muerto Rumano c mancuernas", group: "Isquiotibiales", target: "3x8 8 6", note: "" },
+            { name: "Gemelo en step", group: "Gemelos", target: "3x @1", note: "" },
+            { name: "Abdominales en máquina", group: "Core/Abs", target: "3x12", note: "" },
+            { name: "Inferiores en paralela fondos", group: "Core/Abs", target: "3x @1", note: "" },
           ],
         },
         {
           id: "day-3",
           label: "Dia 3",
-          focus: "Espalda, brazos y asistencia",
+          focus: "Hombros, asistencia y plio",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
+            { name: "Laterales en maquina de hiperextensiones", group: "Hombros", target: "2x10", note: "" },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x8", note: "" },
+            { name: "Tibiales c banda", group: "Tibiales", target: "2x10", note: "" },
+            { name: "Estocada corta", group: "Cuadriceps", target: "3x8", note: "" },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "" },
+            { name: "DJ", group: "Pliometria", target: "3x4", note: "" },
+            { name: "Fondos", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar en Smith sentado", group: "Hombros", target: "3x10/12", note: "" },
+            { name: "Trapecios en maquina Smith", group: "Trapecios", target: "3x15", note: "" },
+            { name: "Vuelos laterales en polea", group: "Hombros", target: "3x10/12", note: "" },
+            { name: "Isometric Hold Dominada", group: "Espalda", target: "2x40 segs", note: "" },
           ],
         },
       ],
@@ -141,56 +134,53 @@ const rawRoutine = {
         {
           id: "day-1",
           label: "Dia 1",
-          focus: "Torso, hombro y postura",
+          focus: "Torso, empuje, tiron y agarre",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "3x10", note: "" },
-            { name: "Peck Deck", group: "Pecho", target: "3x12 10 8", note: "" },
-            { name: "Dorsalera", group: "Espalda", target: "1x8 3x10 8 6", note: "" },
-            { name: "Remo bajo", group: "Espalda", target: "3x12", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
+            { name: "Manguito Rotador", group: "Hombros", target: "2x10", note: "" },
+            { name: "Press Pallof", group: "Core/Abs", target: "2x10", note: "" },
+            { name: "Facepull", group: "Hombros", target: "2x10", note: "" },
+            { name: "Banco Plano c barra", group: "Pecho", target: "4x10 8 6 5", note: "Anda subiendole el peso, jugatela un poquitito." },
+            { name: "Press Inclinado c mancuernas", group: "Pecho", target: "4x10", note: "" },
+            { name: "Remo polea", group: "Espalda", target: "3/4x8/10", note: "Si son demasiadas series, podes hacer 3." },
+            { name: "Dorsalera agarre prono", group: "Espalda", target: "4x8", note: "" },
+            { name: "Triceps polea recta", group: "Triceps", target: "4x8 8 10 12", note: "" },
+            { name: "Biceps polea soga", group: "Biceps", target: "4x8 8 10 12", note: "" },
+            { name: "Antebrazo flexion polea", group: "Antebrazos", target: "3x8", note: "" },
           ],
         },
         {
           id: "day-2",
           label: "Dia 2",
-          focus: "Movilidad, piernas y estabilidad",
+          focus: "Rodilla, piernas y movilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
             { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "3x6", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3x10", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x8 10 12", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x8", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
+            { name: "Dorsiflexión", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Sentadilla isometrica pared", group: "Cuadriceps", target: "1x30 segs", note: "" },
+            { name: "Sillón Isquios", group: "Isquiotibiales", target: "3x8 10 10", note: "" },
+            { name: "Sentadilla Smith", group: "Cuadriceps", target: "4x8", note: "" },
+            { name: "Sillón Cuadriceps bajada lenta", group: "Cuadriceps", target: "4x8 8 10 10", note: "" },
+            { name: "Peso Muerto Rumano c mancuernas", group: "Isquiotibiales", target: "3x8 8 6", note: "" },
+            { name: "Gemelo en step", group: "Gemelos", target: "3x @1", note: "" },
+            { name: "Abdominales en máquina", group: "Core/Abs", target: "3x12", note: "" },
+            { name: "Inferiores en paralela fondos", group: "Core/Abs", target: "3x @1", note: "" },
           ],
         },
         {
           id: "day-3",
           label: "Dia 3",
-          focus: "Espalda, brazos y asistencia",
+          focus: "Hombros, asistencia y plio",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "3x @ 2 1 0", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
+            { name: "Laterales en maquina de hiperextensiones", group: "Hombros", target: "2x10", note: "" },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x8", note: "" },
+            { name: "Tibiales c banda", group: "Tibiales", target: "2x10", note: "" },
+            { name: "Estocada corta", group: "Cuadriceps", target: "3x8 6 6", note: "Sumamos peso." },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x8", note: "Sumamos peso." },
+            { name: "DJ", group: "Pliometria", target: "3x5", note: "" },
+            { name: "Fondos", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar en Smith sentado", group: "Hombros", target: "4x12", note: "" },
+            { name: "Trapecios en maquina Smith", group: "Trapecios", target: "3x15", note: "" },
+            { name: "Vuelos laterales en polea", group: "Hombros", target: "3x10/12", note: "" },
+            { name: "Isometric Hold Dominada", group: "Espalda", target: "2x40 segs", note: "" },
           ],
         },
       ],
@@ -202,178 +192,53 @@ const rawRoutine = {
         {
           id: "day-1",
           label: "Dia 1",
-          focus: "Torso, hombro y postura",
+          focus: "Torso, empuje, tiron y agarre",
           exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "4x10 8 8 6", note: "RPE marcado: 9." },
-            { name: "Peck Deck c pausa en el cierre", group: "Pecho", target: "3x12", note: "" },
-            { name: "Dorsalera", group: "Espalda", target: "4x10 8 6 12", note: "RPE marcado: 9." },
-            { name: "Remo bajo", group: "Espalda", target: "3/4x8/10", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
+            { name: "Manguito Rotador", group: "Hombros", target: "2x10", note: "" },
+            { name: "Press Pallof", group: "Core/Abs", target: "2x10", note: "" },
+            { name: "Facepull", group: "Hombros", target: "2x10", note: "" },
+            { name: "Banco Plano c barra", group: "Pecho", target: "4x10 8 6 5", note: "" },
+            { name: "Press Inclinado c mancuernas", group: "Pecho", target: "4x10", note: "" },
+            { name: "Remo polea", group: "Espalda", target: "3/4x8/10", note: "" },
+            { name: "Dorsalera agarre prono", group: "Espalda", target: "4x8", note: "" },
+            { name: "Triceps polea recta", group: "Triceps", target: "4x8 8 10 12", note: "" },
+            { name: "Biceps polea soga", group: "Biceps", target: "4x8 8 10 12", note: "" },
+            { name: "Antebrazo flexion polea", group: "Antebrazos", target: "3x8", note: "" },
           ],
         },
         {
           id: "day-2",
           label: "Dia 2",
-          focus: "Movilidad, piernas y estabilidad",
+          focus: "Rodilla, piernas y movilidad",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
             { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "4x6", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3/4x8/10", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x12", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
+            { name: "Dorsiflexión", group: "Movilidad", target: "2x10", note: "" },
+            { name: "Sentadilla isometrica pared", group: "Cuadriceps", target: "1x30 segs", note: "" },
+            { name: "Sillón Isquios", group: "Isquiotibiales", target: "3x8 10 10", note: "" },
+            { name: "Sentadilla Smith", group: "Cuadriceps", target: "4x8", note: "" },
+            { name: "Sillón Cuadriceps bajada lenta", group: "Cuadriceps", target: "4x8 8 10 10", note: "" },
+            { name: "Peso Muerto Rumano c mancuernas", group: "Isquiotibiales", target: "4x8", note: "" },
+            { name: "Gemelo en step", group: "Gemelos", target: "3x @1", note: "" },
+            { name: "Abdominales en máquina", group: "Core/Abs", target: "3x12", note: "" },
+            { name: "Inferiores en paralela fondos", group: "Core/Abs", target: "3x @1", note: "" },
           ],
         },
         {
           id: "day-3",
           label: "Dia 3",
-          focus: "Espalda, brazos y asistencia",
+          focus: "Hombros, asistencia y plio",
           exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10 8 6", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10 8 8", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "4x @1 1 0 1", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
-          ],
-        },
-      ],
-    },
-    {
-      id: "week-5",
-      label: "Semana 5",
-      days: [
-        {
-          id: "day-1",
-          label: "Dia 1",
-          focus: "Torso, hombro y postura",
-          exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "4x10 8 8 6", note: "RPE marcado: 9." },
-            { name: "Peck Deck c pausa en el cierre", group: "Pecho", target: "3x12", note: "" },
-            { name: "Dorsalera", group: "Espalda", target: "4x10 8 6 12", note: "RPE marcado: 9." },
-            { name: "Remo bajo", group: "Espalda", target: "3/4x8/10", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
-          ],
-        },
-        {
-          id: "day-2",
-          label: "Dia 2",
-          focus: "Movilidad, piernas y estabilidad",
-          exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "4x6", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3/4x8/10", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x12", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
-          ],
-        },
-        {
-          id: "day-3",
-          label: "Dia 3",
-          focus: "Espalda, brazos y asistencia",
-          exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10 8 6", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10 8 8", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "4x @1 1 0 1", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
-          ],
-        },
-      ],
-    },
-    {
-      id: "week-6",
-      label: "Semana 6",
-      days: [
-        {
-          id: "day-1",
-          label: "Dia 1",
-          focus: "Torso, hombro y postura",
-          exercises: [
-            { name: "Manguito Rotador", group: "Hombros", target: "2/3x8", note: "" },
-            { name: "Rotaciones Toracicas", group: "Movilidad", target: "2x6", note: "" },
-            { name: "Pullover c pausa al final", group: "Espalda", target: "2x10", note: "" },
-            { name: "Press Inclinado c barra", group: "Pecho", target: "4x10 8 8 6", note: "RPE marcado: 9." },
-            { name: "Peck Deck c pausa en el cierre", group: "Pecho", target: "3x12", note: "" },
-            { name: "Dorsalera", group: "Espalda", target: "4x10 8 6 12", note: "RPE marcado: 9." },
-            { name: "Remo bajo", group: "Espalda", target: "3/4x8/10", note: "" },
-            { name: "Biceps c mancuerna bajada 3 segs", group: "Biceps", target: "3x10", note: "" },
-            { name: "Tricep polea", group: "Triceps", target: "3x8 10 12", note: "" },
-            { name: "Band Twist", group: "Core/Abs", target: "2x8", note: "" },
-            { name: "Inferiores paralela fondos", group: "Core/Abs", target: "2x @1", note: "" },
-          ],
-        },
-        {
-          id: "day-2",
-          label: "Dia 2",
-          focus: "Movilidad, piernas y estabilidad",
-          exercises: [
-            { name: "Facepull", group: "Hombros", target: "3x8", note: "" },
-            { name: "Dorsiflexion", group: "Movilidad", target: "2x10", note: "" },
-            { name: "90 90 cadera", group: "Movilidad", target: "2x10", note: "" },
-            { name: "Spiderman Stretch", group: "Movilidad", target: "2x5", note: "" },
-            { name: "Sentadilla bulgara", group: "Cuadriceps", target: "4x6", note: "" },
-            { name: "Hiperextensiones", group: "Gluteos", target: "3/4x8/10", note: "" },
-            { name: "Sillon Cuadriceps", group: "Cuadriceps", target: "3x12", note: "" },
-            { name: "Sillon Isquiotibial", group: "Isquiotibiales", target: "3x10", note: "" },
-            { name: "Gemelo en prensa", group: "Gemelos", target: "3x10", note: "" },
-            { name: "Lateral Raises", group: "Hombros", target: "3x10", note: "" },
-            { name: "Posteriores c polea", group: "Hombros", target: "3x10", note: "" },
-          ],
-        },
-        {
-          id: "day-3",
-          label: "Dia 3",
-          focus: "Espalda, brazos y asistencia",
-          exercises: [
-            { name: "Facepull", group: "Hombros", target: "2x8", note: "" },
-            { name: "Retraccion escapulas", group: "Espalda", target: "2x8", note: "" },
-            { name: "Rotaciones Escorpion", group: "Movilidad", target: "2x6/8", note: "" },
-            { name: "Aductores", group: "Aductores", target: "2/3x8/10", note: "" },
-            { name: "Abductores", group: "Abductores", target: "2/3x8/10", note: "" },
-            { name: "Estocada", group: "Isquiotibiales", target: "3x10 8 6", note: "" },
-            { name: "Rumano c mancuernas", group: "Isquiotibiales", target: "3x10 8 8", note: "" },
-            { name: "Dominada supino", group: "Espalda", target: "4x @1 1 0 1", note: "" },
-            { name: "Fondos en paralelas", group: "Pecho", target: "3x @1", note: "" },
-            { name: "Press Militar c barra sentado", group: "Hombros", target: "4x8 10 8 6", note: "" },
-            { name: "Preacher Curl", group: "Biceps", target: "3x 12 10 8", note: "" },
-            { name: "Tricep polea agarre recto", group: "Triceps", target: "3x10", note: "" },
+            { name: "Laterales en maquina de hiperextensiones", group: "Hombros", target: "2x10", note: "" },
+            { name: "90 90 cadera", group: "Movilidad", target: "2x8", note: "" },
+            { name: "Tibiales c banda", group: "Tibiales", target: "2x10", note: "" },
+            { name: "Estocada corta", group: "Cuadriceps", target: "3x8 6 6", note: "" },
+            { name: "Hiperextensiones", group: "Gluteos", target: "3x8", note: "" },
+            { name: "DJ", group: "Pliometria", target: "3x5", note: "" },
+            { name: "Fondos", group: "Pecho", target: "3x @1", note: "" },
+            { name: "Press Militar en Smith sentado", group: "Hombros", target: "4x12", note: "" },
+            { name: "Trapecios en maquina Smith", group: "Trapecios", target: "3x15", note: "" },
+            { name: "Vuelos laterales en polea", group: "Hombros", target: "3x10/12", note: "" },
+            { name: "Isometric Hold Dominada", group: "Espalda", target: "2x40 segs", note: "" },
           ],
         },
       ],
@@ -384,9 +249,13 @@ const rawRoutine = {
 const storageKey = "training-tracker-progress-v3";
 const legacyStorageKey = "training-tracker-progress-v2";
 const olderLegacyStorageKey = "training-tracker-progress-v1";
-const repDrivenGroups = new Set(["Core/Abs"]);
-const defaultRoutineId = "routine-default";
-const embeddedRoutineName = "Rutina base";
+const repDrivenExerciseKeys = new Set([
+  "band-twist",
+  "inferiores-paralela-fondos",
+  "inferiores-en-paralela-fondos",
+]);
+const defaultRoutineId = "routine-2026-08-hoja-2";
+const embeddedRoutineName = "Rutina agosto 2026";
 const knownExerciseGroups = buildKnownExerciseGroups(rawRoutine);
 const defaultRoutineRecord = createRoutineRecord(rawRoutine, {
   routineId: defaultRoutineId,
@@ -415,17 +284,11 @@ const dayFooterSummary = document.querySelector("#day-footer-summary");
 const exerciseTemplate = document.querySelector("#exercise-template");
 const routineNameNode = document.querySelector("#routine-name");
 const routineMetaNode = document.querySelector("#routine-meta");
-const routineSourceInput = document.querySelector("#routine-source");
-const routineSheetNameInput = document.querySelector("#routine-sheet-name");
-const routineImportButton = document.querySelector("#import-routine");
-const routineImportStatus = document.querySelector("#routine-import-status");
 const sheetsConfig = {
   saveEndpoint: "/.netlify/functions/save-workout",
-  importEndpoint: "/.netlify/functions/import-routine",
 };
 
 let syncState = { state: "idle", message: "" };
-let importState = { state: "idle", message: "" };
 let selectedWeekId = "";
 let selectedDayId = "";
 
@@ -567,7 +430,6 @@ function renderRoutineManager() {
 
   routineNameNode.textContent = routine.routineName;
   routineMetaNode.textContent = sourceLabel;
-  applyImportStatus();
 }
 
 function renderSelectors() {
@@ -578,7 +440,6 @@ function renderSelectors() {
 function bindActions() {
   resetDayButton.addEventListener("click", resetCurrentDayProgress);
   saveSheetsButton.addEventListener("click", saveSessionToSheets);
-  routineImportButton.addEventListener("click", importRoutineFromSheet);
 }
 
 function renderWeekCarousel() {
@@ -663,7 +524,7 @@ function renderDay() {
       workoutKey: getWorkoutKey(),
       scope: "overall",
     });
-    const isRepDriven = isRepDrivenExercise(exercise);
+    const exerciseInputMode = getExerciseInputMode(exercise, parsedTargets);
     const node = exerciseTemplate.content.firstElementChild.cloneNode(true);
 
     node.querySelector(".exercise-order").textContent = `Ejercicio ${index + 1}`;
@@ -672,8 +533,14 @@ function renderDay() {
     node.querySelector(".exercise-target").textContent = exercise.target;
     node.querySelector(".exercise-note").textContent = exercise.note || "Sin observacion puntual.";
     node.querySelector(".video-link").href = getExerciseVideoUrl(exercise.name);
-    node.querySelector(".previous-workout").textContent = formatHistoryReference(sameWorkoutReference, isRepDriven);
-    node.querySelector(".previous-overall").textContent = formatHistoryReference(overallReference, isRepDriven);
+    node.querySelector(".previous-workout").textContent = formatHistoryReference(
+      sameWorkoutReference,
+      exerciseInputMode,
+    );
+    node.querySelector(".previous-overall").textContent = formatHistoryReference(
+      overallReference,
+      exerciseInputMode,
+    );
 
     const done = node.querySelector(".exercise-done");
     const rpeField = node.querySelector(".field-rpe");
@@ -693,32 +560,52 @@ function renderDay() {
       const wrapper = document.createElement("label");
       const setNumber = document.createElement("span");
       const targetTag = document.createElement("span");
-      const input = document.createElement("input");
       const setState = exerciseDraft.sets[setIndex];
+      const requiresReps = shouldCollectReps(exerciseInputMode, target);
+      const requiresWeight = shouldCollectWeight(exerciseInputMode, target);
 
+      wrapper.className = "set-row";
       setNumber.textContent = `#${setIndex + 1}`;
       targetTag.className = "set-rep";
       targetTag.textContent = target.display;
-      input.type = "text";
-      input.inputMode = "decimal";
-      input.placeholder = isRepDriven ? "Reps" : "Peso";
-      input.value = isRepDriven ? setState.actualReps : setState.actualWeight;
-      input.addEventListener("input", () => {
-        updateExerciseDraft(exercise, (current) => {
-          const nextSets = current.sets.map((entry) => ({ ...entry }));
-          if (isRepDriven) {
-            nextSets[setIndex].actualReps = input.value;
-          } else {
-            nextSets[setIndex].actualWeight = input.value;
-          }
-          return { ...current, sets: nextSets };
-        });
-        refreshDaySummary();
-      });
 
       wrapper.appendChild(setNumber);
       wrapper.appendChild(targetTag);
-      wrapper.appendChild(input);
+
+      if (requiresReps) {
+        const repsInput = document.createElement("input");
+        repsInput.type = "text";
+        repsInput.inputMode = "decimal";
+        repsInput.placeholder = "Reps";
+        repsInput.value = setState.actualReps;
+        repsInput.addEventListener("input", () => {
+          updateExerciseDraft(exercise, (current) => {
+            const nextSets = current.sets.map((entry) => ({ ...entry }));
+            nextSets[setIndex].actualReps = repsInput.value;
+            return { ...current, sets: nextSets };
+          });
+          refreshDaySummary();
+        });
+        wrapper.appendChild(repsInput);
+      }
+
+      if (requiresWeight) {
+        const weightInput = document.createElement("input");
+        weightInput.type = "text";
+        weightInput.inputMode = "decimal";
+        weightInput.placeholder = "Peso";
+        weightInput.value = setState.actualWeight;
+        weightInput.addEventListener("input", () => {
+          updateExerciseDraft(exercise, (current) => {
+            const nextSets = current.sets.map((entry) => ({ ...entry }));
+            nextSets[setIndex].actualWeight = weightInput.value;
+            return { ...current, sets: nextSets };
+          });
+          refreshDaySummary();
+        });
+        wrapper.appendChild(weightInput);
+      }
+
       setInputs.appendChild(wrapper);
     });
 
@@ -904,73 +791,6 @@ async function saveSessionToSheets() {
   }
 }
 
-async function importRoutineFromSheet() {
-  if (!sheetsConfig.importEndpoint) {
-    updateImportStatus("error", "Configura importEndpoint en app.js.");
-    return;
-  }
-
-  const sourceValue = routineSourceInput.value.trim();
-  const sourceSpreadsheetId = extractSpreadsheetId(sourceValue);
-  const sourceSheetName = routineSheetNameInput.value.trim();
-
-  if (!sourceSpreadsheetId) {
-    updateImportStatus("error", "Pega una URL o ID valido de Google Sheets.");
-    return;
-  }
-
-  routineImportButton.disabled = true;
-  updateImportStatus("loading", "Importando rutina...");
-
-  try {
-    const response = await fetch(sheetsConfig.importEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        spreadsheetId: sourceSpreadsheetId,
-        sheetName: sourceSheetName,
-      }),
-    });
-
-    let responseBody = {};
-    try {
-      responseBody = await response.json();
-    } catch {
-      responseBody = {};
-    }
-
-    if (!response.ok || responseBody.ok === false || !responseBody.routine) {
-      throw new Error(responseBody.error || `HTTP ${response.status}`);
-    }
-
-    const importedRoutine = createRoutineRecord(responseBody.routine, {
-      routineName: responseBody.routineName || responseBody.routine.routineName || "Rutina importada",
-      importedAt: new Date().toISOString(),
-      sourceSpreadsheetId,
-      sourceSheetName: responseBody.sheetName || sourceSheetName,
-    });
-
-    savedState.routinesById[importedRoutine.routineId] = importedRoutine;
-    savedState.activeRoutineId = importedRoutine.routineId;
-    selectedWeekId = importedRoutine.weeks[0]?.id || "";
-    selectedDayId = importedRoutine.weeks[0]?.days[0]?.id || "";
-    persistState();
-
-    renderHeader();
-    renderRoutineManager();
-    renderWeekCarousel();
-    renderDayCarousel();
-    renderDay();
-    updateImportStatus("success", `Rutina activa actualizada: ${importedRoutine.routineName}`);
-  } catch (error) {
-    updateImportStatus("error", `No se pudo importar: ${error.message}`);
-  } finally {
-    routineImportButton.disabled = false;
-  }
-}
-
 function buildSessionSnapshot() {
   const routine = getActiveRoutine();
   const week = getCurrentWeek();
@@ -996,7 +816,7 @@ function buildSessionSnapshot() {
     completionPercent: progress.percentage,
     exercises: day.exercises.map((exercise) => {
       const state = getExerciseDraft(exercise, draft);
-      const entryMode = isRepDrivenExercise(exercise) ? "reps" : "weight";
+      const entryMode = getExerciseInputMode(exercise, parseTarget(exercise.target));
       return {
         exerciseId: exercise.id,
         exerciseName: exercise.name,
@@ -1033,9 +853,7 @@ function buildSheetPayload(snapshot) {
       done: exercise.done,
       rpe: exercise.rpe,
       setTargets: exercise.sets.map((set) => set.targetDisplay),
-      setEntries: exercise.sets.map((set) => (
-        exercise.entryMode === "reps" ? set.actualReps : set.actualWeight
-      )),
+      setEntries: exercise.sets.map((set) => formatSetEntryForSave(set, exercise.entryMode)),
       entryMode: exercise.entryMode,
       notes: exercise.notes,
     })),
@@ -1055,21 +873,6 @@ function applySyncStatus() {
     error: syncState.message || "No se pudo guardar.",
   };
   syncStatus.textContent = statusByState[syncState.state] || syncState.message;
-}
-
-function updateImportStatus(state, message = "") {
-  importState = { state, message };
-  applyImportStatus();
-}
-
-function applyImportStatus() {
-  const statusByState = {
-    idle: "Puedes reemplazar la rutina activa importando otra planilla.",
-    loading: importState.message || "Importando rutina...",
-    success: importState.message || "Rutina importada.",
-    error: importState.message || "No se pudo importar la rutina.",
-  };
-  routineImportStatus.textContent = statusByState[importState.state] || importState.message;
 }
 
 function parseTarget(target) {
@@ -1204,11 +1007,11 @@ function calculateSessionProgress(exercises, draft) {
   const totals = exercises.reduce(
     (summary, exercise) => {
       const state = getExerciseDraft(exercise, draft);
-      const isRepDriven = isRepDrivenExercise(exercise);
+      const inputMode = getExerciseInputMode(exercise, state.sets);
 
       summary.doneExercises += state.done ? 1 : 0;
       summary.totalSets += state.sets.length;
-      summary.completedSets += state.sets.filter((set) => isSetComplete(set, isRepDriven)).length;
+      summary.completedSets += state.sets.filter((set) => isSetComplete(set, inputMode)).length;
       return summary;
     },
     { totalSets: 0, completedSets: 0, doneExercises: 0 },
@@ -1220,13 +1023,37 @@ function calculateSessionProgress(exercises, draft) {
   };
 }
 
-function isSetComplete(set, isRepDriven) {
-  const value = isRepDriven ? set.actualReps : set.actualWeight;
-  return String(value || "").trim() !== "";
+function isSetComplete(set, inputMode) {
+  const repsDone = String(set.actualReps || "").trim() !== "";
+  const weightDone = String(set.actualWeight || "").trim() !== "";
+
+  if (inputMode === "both") {
+    return repsDone && weightDone;
+  }
+  if (inputMode === "reps") {
+    return repsDone;
+  }
+  return weightDone;
 }
 
 function isRepDrivenExercise(exercise) {
-  return repDrivenGroups.has(exercise.group);
+  return repDrivenExerciseKeys.has(exercise.id || normalizeExerciseKey(exercise.name));
+}
+
+function getExerciseInputMode(exercise, parsedTargets = []) {
+  const hasRirTargets = parsedTargets.some((target) => (target.kind || target.targetKind) === "rir");
+  if (hasRirTargets) {
+    return "both";
+  }
+  return isRepDrivenExercise(exercise) ? "reps" : "weight";
+}
+
+function shouldCollectReps(inputMode, target) {
+  return inputMode === "reps" || inputMode === "both" || target.kind === "rir";
+}
+
+function shouldCollectWeight(inputMode) {
+  return inputMode === "weight" || inputMode === "both";
 }
 
 function resetCurrentDayProgress() {
@@ -1269,21 +1096,39 @@ function searchHistory(exerciseId, options, sameRoutineOnly) {
   return null;
 }
 
-function formatHistoryReference(reference, isRepDriven) {
+function formatHistoryReference(reference, inputMode) {
   if (!reference) {
     return "Sin registro.";
   }
 
   const setSummary = reference.sets
     .map((set) => {
-      const value = isRepDriven ? set.actualReps : set.actualWeight;
-      return `#${set.setIndex + 1} ${set.targetDisplay} -> ${value || "-"}`;
+      return `#${set.setIndex + 1} ${set.targetDisplay} -> ${formatSetEntryForDisplay(set, inputMode)}`;
     })
     .join(" | ");
 
   const routineSuffix = reference.differentRoutine ? ` | ${reference.routineName}` : "";
   const rpeSuffix = reference.rpe ? ` | RPE ${reference.rpe}` : "";
   return `${reference.sessionDate}: ${setSummary}${rpeSuffix}${routineSuffix}`;
+}
+
+function formatSetEntryForDisplay(set, inputMode) {
+  if (inputMode === "both") {
+    const reps = set.actualReps || "-";
+    const weight = set.actualWeight || "-";
+    return `${reps} reps | ${weight} kg`;
+  }
+  if (inputMode === "reps") {
+    return `${set.actualReps || "-"} reps`;
+  }
+  return `${set.actualWeight || "-"} kg`;
+}
+
+function formatSetEntryForSave(set, entryMode) {
+  if (entryMode === "both") {
+    return `reps:${set.actualReps || ""},weight:${set.actualWeight || ""}`;
+  }
+  return entryMode === "reps" ? set.actualReps : set.actualWeight;
 }
 
 function extractSpreadsheetId(value) {
@@ -1423,6 +1268,16 @@ function ensureDefaultRoutine(state) {
       };
     }
   });
+
+  const activeRoutine = state.routinesById[state.activeRoutineId];
+  if (
+    activeRoutine
+    && activeRoutine.routineId !== defaultRoutineId
+    && !activeRoutine.sourceSpreadsheetId
+    && activeRoutine.routineName === "Rutina base"
+  ) {
+    state.activeRoutineId = defaultRoutineId;
+  }
 
   if (!state.activeRoutineId || !state.routinesById[state.activeRoutineId]) {
     state.activeRoutineId = defaultRoutineId;

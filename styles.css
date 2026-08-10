@@ -419,6 +419,10 @@ textarea {
   align-items: center;
 }
 
+.set-inputs .set-row:has(input:nth-of-type(2)) {
+  grid-template-columns: 40px minmax(48px, auto) minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
 .set-inputs label span {
   white-space: nowrap;
 }
